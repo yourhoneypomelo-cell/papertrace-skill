@@ -270,8 +270,30 @@ def _grow(words, x0, x1, y, direction, S):
     return edge
 
 
-def _column_gaps(rows, x0, x1, S, tolerant):
-    """White-space gaps shared by the rows: list of (g0, g1)."""
+def _headed_gaps(rows, x0, x1, known, S):
+    """Gaps between two columns that stand under one head ("Training Cost (FLOPs)" over "EN-DE" and "EN-FR", Table 2
+    of arXiv 1706.03762v5). The head and a value centred over both columns cross the white between them, so it
+    is shared by too few rows for _column_gaps. Such a stripe is white in most rows, and in many rows a word ends
+    just before it and the next one starts just after it, as the cells of two columns do; the white after the
+    short labels of one column has nothing close on its other side."""
+    out = []
+    for g0, g1 in _column_gaps(rows, x0, x1, S, tolerant=True, share=0.3):
+        if g1 - g0 < max(0.6 * S, 4.0) or any(min(g1, k1) - max(g0, k0) > 0 for k0, k1 in known):
+            continue
+        tight = 0
+        for row in rows:
+            left = [w.x1 for w in row if w.x1 <= g0 + 0.5]
+            right = [w.x0 for w in row if w.x0 >= g1 - 0.5]
+            inside = any(w.x1 > g0 + 0.5 and w.x0 < g1 - 0.5 for w in row)
+            if left and right and not inside and g0 - max(left) <= 1.0 * S and min(right) - g1 <= 1.0 * S:
+                tight += 1
+        if tight >= max(3, 0.4 * len(rows)):
+            out.append((g0, g1))
+    return out
+
+
+def _column_gaps(rows, x0, x1, S, tolerant, share=0.15):
+    """White-space gaps shared by the rows: list of (g0, g1). Tolerant: a share of the rows may cross a gap."""
     n = len(rows)
     if n == 0:
         return []
@@ -287,7 +309,7 @@ def _column_gaps(rows, x0, x1, S, tolerant):
                 marks[k] = 1
         for k in range(width):
             cover[k] += marks[k]
-    allow = int(0.15 * n) if tolerant and n >= 4 else 0
+    allow = int(share * n) if tolerant and n >= 4 else 0
     gaps = []
     start = None
     for k in range(width):
@@ -459,6 +481,10 @@ def build_table(words, bbox, hrules, vrules, S, kind="stream"):
                 gaps = _column_gaps(body, x0, x1, S, tolerant=True)
         if not gaps:
             return None
+        headed = _headed_gaps(rows, x0, x1, gaps, S)
+        if headed:
+            gaps = sorted(gaps + headed)
+            method = "white space shared by the rows, and between columns under one head"
         bounds = [x0 - 1.0] + [(a + b) / 2.0 for a, b in gaps] + [x1 + 1.0]
     n_cols = len(bounds) - 1
     if n_cols < 2:

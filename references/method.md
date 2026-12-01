@@ -279,7 +279,10 @@ Two kinds of evidence are used: ruling lines, and white space that rows share.
    the header spans the columns inside it. Without vertical rules the bounds are the white
    stripes that run through the rows. A head that is wider than the values under it reaches over
    such a stripe; it stays in the column where its middle lies, so "Crops" and "Models" over
-   "144" and "7" are two heads.
+   "144" and "7" are two heads. Two columns under one head can stand so close that the head and a
+   value centred over both cross the white between them ("Training Cost (FLOPs)" over EN-DE and
+   EN-FR, Table 2 of the Transformer paper). A stripe that most rows leave white, with a word just
+   before it and the next just after it in many rows, divides them; the centred value spans both.
 3. **Rows.** Without a grid every text row is a table row. In a grid the horizontal rules bound
    the rows: text lines between two rules are one row when they only wrap a cell and separate
    rows when each fills most columns. A table of variations rules off groups of rows and draws
