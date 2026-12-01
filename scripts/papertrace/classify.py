@@ -10,7 +10,7 @@ import re
 from .layout import (CAPTION_RE, EQNUM_RE, LINK_WORDS, MARKER_RE, PROSE_WORD, Block, formula_line, is_display,
                      numbered_item, tail_number)
 from .textnorm import (FUNCTION_NAMES, cjk_count, cjk_ratio, count_words, ends_sentence, join_words, math_ratio,
-                       norm_key, roman_to_int, units_of)
+                       norm_key, roman_to_int, tight_number, units_of)
 
 H_NUM = re.compile(r"^(\d{1,2}(?:\.\d{1,2}){0,4})\.?\s+(\S.*)$")
 H_ROMAN = re.compile(r"^([IVX]{1,5})\.\s+(\S.*)$")
@@ -135,7 +135,7 @@ def heading_info(block, S, col_width):
             why += ", a short line set apart from the text"
         return (level, number, title.strip(), why)
 
-    m = H_NUM.match(text)
+    m = H_NUM.match(tight_number(text))
     if m:
         number = m.group(1)
         first = int(number.split(".")[0])
@@ -586,8 +586,10 @@ def _english_front(blocks, i):
         run.append(b)
     run.reverse()
     # an entry of the reference list in English ends with a year and a full stop; the title has neither a
-    # number in brackets before it nor a full stop after it
-    while run and (re.match(r"^\[?\d{1,3}[\].]", run[0].text.strip()) or ends_sentence(run[0].text)):
+    # number in brackets before it ("[8]", "［8］") nor a full stop after it, and it does not break off in the
+    # middle of a word or start in lower case, as the rest of an entry that runs on into the next column does
+    while run and (re.match(r"^[\[\uff3b]?\d{1,3}[\]\uff3d.]", run[0].text.strip()) or ends_sentence(run[0].text)
+                   or run[0].text.rstrip().endswith("-") or run[0].text.strip()[:1].islower()):
         run.pop(0)
     for k, b in enumerate(run):
         b.role = "front_matter"
@@ -736,6 +738,9 @@ def classify_blocks(blocks, P, rules_by_page, page_heights):
                 continue
 
         if in_refs and b.size >= 0.62 * S:      # a reference list may be set two sizes under the text
+            if _by_a_figure(b, blocks, S):
+                b.basis = "beside a figure inside the reference list: the label of a panel or a line of its caption"
+                continue
             b.role = "reference"
             b.basis = "inside the reference list"
             continue
@@ -980,6 +985,29 @@ def numbered_run_in(block, known_numbers):
     return number, title, "numbered heading run into the first line of its paragraph, %s" % how
 
 
+_ENTRY_START = re.compile(r"^[\[\uff3b\(\uff08]?\d{1,3}[\]\uff3d\)\uff09.]")
+
+
+def _by_a_figure(b, blocks, S):
+    """True for a short block of the reference list that starts with no marker of an entry and stands directly
+    under a figure of its page, or under the last line of a caption, inside its width: the label of a panel,
+    "(a) α=1/3", or the line "α = 1/3 and α = 1/2" that ends a caption. A figure set in the column beside the
+    list (北京化工大学学报, buct-16450, page 5) put both into the list as entries."""
+    if len(b.lines) > 2 or _ENTRY_START.match(b.text.strip()):
+        return False
+    for o in blocks:
+        if o is b or o.page != b.page:
+            continue
+        figure = o.role == "figure" or (o.ref is not None and o.ref[0] == "figure")
+        caption = o.role in ("figure_caption", "table_caption")
+        if not (figure or caption) or min(b.x1, o.x1) - max(b.x0, o.x0) < 0.5 * (b.x1 - b.x0):
+            continue
+        gap = b.y0 - o.y1
+        if (figure and -0.5 * S <= gap <= 2.5 * S) or (caption and -1.5 * S <= gap <= 0.6 * S):
+            return True
+    return False
+
+
 def split_references(blocks):
     """Entries of the reference list, from the reference blocks in reading order.
 
@@ -993,8 +1021,9 @@ def split_references(blocks):
     # the one whose numbers run on from line to line. Inside the list a line starts an entry only when its
     # number goes on from the entry before: "327. (in Chinese)", the end of a page range that was broken at
     # the line end, starts nothing in a list numbered [1], [2], [3]
-    styles = (("bracket", re.compile(r"^\[\s*(\d{1,3})\s*\]\s*"), 2),
-              ("paren", re.compile(r"^\((\d{1,3})\)\s*"), 2),
+    # Chinese journals write the brackets full width: "［1］ MAO X R. ..."
+    styles = (("bracket", re.compile(r"^[\[\uff3b]\s*(\d{1,3})\s*[\]\uff3d]\s*"), 2),
+              ("paren", re.compile(r"^[\(\uff08](\d{1,3})[\)\uff09]\s*"), 2),
               ("dot", re.compile(r"^(\d{1,3})\.(?=\s)\s*"), 2),
               ("key", re.compile(r"^\[(?=[^\]]*\d)([A-Za-z][A-Za-z0-9+*\-]{1,14})\]\s*"), 2),
               ("bare", re.compile(r"^(\d{1,3})\s+(?=[A-Z\u4e00-\u9fff])"), 4))

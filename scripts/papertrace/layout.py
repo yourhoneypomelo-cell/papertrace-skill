@@ -17,7 +17,7 @@ import re
 
 from .ir import Word, bbox_of
 from .textnorm import (BIG_SIGNS, FUNCTION_NAMES, address_tilde, cjk_count, ends_sentence, join_lines, join_words,
-                       math_ratio, norm_key, roman_to_int, units_of)
+                       math_ratio, norm_key, roman_to_int, tight_number, units_of)
 
 ASCENT = 0.72     # share of the font size above the baseline that glyphs really fill
 DESCENT = 0.22
@@ -362,6 +362,22 @@ def _beside_gutters(gap, P):
     return bool(P.gutters) and all(gap[1] <= g0 or gap[0] >= g1 for g0, g1 in P.gutters)
 
 
+def _column_tail(band, above, gut_above, P):
+    """True when a band of one or two rows stands wholly on one side of the column gutter of the band above it, at
+    the spacing of the lines of a column: the last lines of the longer column, or a line beside a blank row of
+    the other one. Read as its own band, it came after the other column (北京化工大学学报, buct-16450, page 6:
+    the last line of the left column of the reference list was read after the top of the right one)."""
+    real = [w for w in band if not isinstance(w, Placeholder)]
+    if len(real) != len(band) or len(rows_of(real)) > 2:
+        return False
+    if min(_core(w)[0] for w in band) - max(_core(w)[1] for w in above) > 0.8 * P.S:
+        return False
+    for g0, g1 in gut_above:
+        if _known_gutter((g0, g1), P) and (all(w.x1 <= g0 + 1.0 for w in band) or all(w.x0 >= g1 - 1.0 for w in band)):
+            return True
+    return False
+
+
 def _split_x(items, gaps):
     cuts = [(a + b) / 2.0 for a, b in gaps]
     strips = [[] for _ in range(len(cuts) + 1)]
@@ -653,6 +669,8 @@ def _cut(items, P, depth, col, found, out):
                                     both = True
                                 if both:
                                     shared = True
+                if not shared and _column_tail(band, merged[-1], gut_prev, P):
+                    shared = True
                 if shared:
                     merged[-1] = merged[-1] + band
                     gut_prev = _band_gutters(merged[-1], P)
@@ -882,7 +900,7 @@ def _numbered_heading_line(p, c, right_edge):
     """True when line p is a heading with a number of several parts ("3.1.1 Anchors") and line c is the
     text under it: p is short, c is not such a heading, and the type changes between them (italic to
     upright) or p ends well before the edge of the column."""
-    if not _SUBHEADING.match(p.text) or _SUBHEADING.match(c.text) or units_of(p.words) > 12:
+    if not _SUBHEADING.match(tight_number(p.text)) or _SUBHEADING.match(tight_number(c.text)) or units_of(p.words) > 12:
         return False
     if ends_sentence(p.text) or p.x1 > right_edge - 2.0 * p.size:
         return False
@@ -894,7 +912,7 @@ _HEAD_NUMBER = re.compile(r"^(\d{1,2}(?:\.\d{1,2}){0,4})\.?\s+[A-Z\u4e00-\u9fff]
 
 def _first_subheading(p, c):
     """True when two lines are two headings: the number of c is that of p with ".1" added."""
-    a, b = _HEAD_NUMBER.match(p.text), _HEAD_NUMBER.match(c.text)
+    a, b = _HEAD_NUMBER.match(tight_number(p.text)), _HEAD_NUMBER.match(tight_number(c.text))
     return bool(a and b) and b.group(1) == a.group(1) + ".1" and units_of(p.words) <= 12 and not ends_sentence(p.text)
 
 

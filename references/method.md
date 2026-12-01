@@ -77,8 +77,8 @@ changes from page to page: "... ICLR 2015" ends in the same number everywhere.
 
 Reading order comes from recursive XY cuts of each page: a vertical cut splits a region into
 columns, a horizontal cut into bands, and the leaves are read left column first, top band first.
-A plain XY cut fails in six known ways. Each has its own rule here; the first five also have their own
-layout in the benchmark; the sixth was seen on page 1 of a paper of 北京化工大学学报.
+A plain XY cut fails in seven known ways. Each has its own rule here; the first five also have their own
+layout in the benchmark; the last two were seen on pages 1 and 6 of a paper of 北京化工大学学报.
 
 | Failure of a plain XY cut | Rule here |
 | --- | --- |
@@ -88,6 +88,7 @@ layout in the benchmark; the sixth was seen on page 1 of a paper of 北京化工
 | A full-width block in the middle of a page (a wide table, a figure across both columns) | Horizontal cuts isolate it; the columns above it are read before it and the columns below it after it |
 | Two headings side by side at the tops of two columns ("ABSTRACT" and "KEYWORDS" under a grid of author names) form a row of their own and are read as one line | A short band whose right part starts where the right column of the band below starts is read with that band: each heading goes with the column under it. A grid of centred author cells is not cut into columns: its names are read row by row |
 | A row across the page with a gap of its own ("中图分类号: O211.6", then "DOI: ...") stands over two columns whose first lines start at different heights; on a Chinese page every line is a band of its own, and the row was joined to the band of the first heading, so the right column's first lines were read around that heading | Two bands are not joined when one is split at a known column gutter and the gap of the other lies wholly beside every gutter |
+| The longer column's last line, or a line beside a blank row of the other column, is a band of one side only and was read after the other column | A band of one or two rows that lies wholly on one side of the gutter of the band above, at the spacing of the lines of a column, is read with that column |
 
 Each page is cut twice: the gutters found in tall regions in the first pass, on this page and
 on the other pages of the document, are known in the second, so a short region at the foot of
@@ -149,7 +150,13 @@ keep a hyphen it should not have; the lines as printed are there to check. The
 original lines stay in `blocks[].lines`, and the number of joins is in `change_log`.
 Chinese journals set with Founder print the hyphen as U+2043 ("Yamada⁃Watanabe", "equa⁃" at a line
 end); directly after a letter or a digit it is read as a hyphen, and at the start of a line it stays
-the bullet of a list.
+the bullet of a list. Founder also sets a thin space after the point of a section number ("1. 2　MAEM"),
+which the file stores: the number is read as 1.2 and the text keeps the space as printed. Its Western
+faces named NEU-HZ are bold and NEU-BX or NEU-BZ-Italic italic, as the older names E-HZ and E-BX are.
+
+In a reference list a number in full-width brackets ("［1］", the form of Chinese journals) marks an
+entry as "[1]" does. A short block without such a number that stands directly under a figure or a caption
+in a column beside the list ("(a) α=1/3") is no entry.
 
 A paragraph that ends without closing its sentence, followed in the next column or on the next
 page by a block that starts in lower case, is linked with `continues_in` and `continued_from`.

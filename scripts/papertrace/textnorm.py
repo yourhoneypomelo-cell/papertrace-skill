@@ -381,6 +381,17 @@ def is_tex_font(name):
 # The Western and symbol faces of the Founder typesetting system, with which many Chinese journals are set:
 # E-BZ, E-BX, E-HZ, E-FZ and their relatives. They hold letters, digits and signs, never Chinese characters.
 _FOUNDER_FONT = re.compile(r"^E-[A-Z][A-Z0-9]{0,3}$")
+# the same faces as later Founder versions name them: NEU-BZ-Regular, NEU-BZ-Italic, NEU-HZ-Regular
+_NEU_FONT = re.compile(r"^NEU-([A-Z])([A-Z])(?:-(\w+))?$")
+# Founder sets a thin space after each point of a section number: "1. 2　MAEM", "2. 1. 3 ..."
+_SPACED_NUMBER = re.compile(r"^(\d{1,2}(?:\. \d{1,2}){1,4})(?=\s)")
+
+
+def tight_number(text):
+    """The text with the spaces inside a section number set as Founder sets it taken out, for recognising the
+    number: "1. 2　MAEM" reads as "1.2　MAEM". The text that is stored keeps the spaces as printed."""
+    m = _SPACED_NUMBER.match(text)
+    return text if not m else m.group(1).replace(" ", "") + text[m.end():]
 # signs that these faces keep in rows of their own; the code of each is known from the journals that use them
 _FOUNDER_OWN = {0xB1: ".", 0xB2: "-", 0xB3: "*"}
 # for a Python built without the Chinese codecs: the signs that papers use most
@@ -454,6 +465,9 @@ def font_facts(name):
     if _FOUNDER_FONT.match(n):
         # E-BZ, E-BX, E-HZ, E-HX: the second letter is the weight (H for the bold Hei), the third the slant
         return (n[2:3] == "H", n[3:4] == "X", False, False)
+    m = _NEU_FONT.match(n)
+    if m:
+        return (m.group(1) == "H", m.group(2) == "X" or "ital" in (m.group(3) or "").lower(), False, False)
     return (bool(_BOLD_FONT.search(n)), bool(_ITALIC_FONT.search(n)),
             bool(_MONO_FONT.search(n)), bool(_MATH_FONT.search(n)))
 
