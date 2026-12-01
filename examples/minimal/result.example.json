@@ -1,0 +1,1047 @@
+{
+ "EXAMPLE_NOTICE": "EXAMPLE OUTPUT. This file shows what the commands in examples/minimal/README.md write for the generated two-column sample. It is not the result of a contest case and not a prepared answer. Folder paths are shortened to /tmp/pt-example and the list of PDF tools found on the machine is left out.",
+ "case_id": "example-minimal-001",
+ "title": "A Two Column Sample for Reading Order Checks",
+ "sections": [
+  {
+   "id": "s1",
+   "level": 1,
+   "number": "",
+   "title": "Abstract",
+   "page": 1,
+   "parent": null,
+   "children": [],
+   "bbox": [
+    54.0,
+    151.3,
+    94.6,
+    165.1
+   ],
+   "block_id": "p1-b4",
+   "basis": "known section name, bold"
+  },
+  {
+   "id": "s2",
+   "level": 1,
+   "number": "1",
+   "title": "Introduction",
+   "page": 1,
+   "parent": null,
+   "children": [],
+   "bbox": [
+    54.0,
+    219.4,
+    134.0,
+    235.9
+   ],
+   "block_id": "p1-b6",
+   "basis": "decimal numbering '1', bold and 12.0 pt against a body size of 10.0 pt"
+  },
+  {
+   "id": "s3",
+   "level": 1,
+   "number": "2",
+   "title": "Methods",
+   "page": 2,
+   "parent": null,
+   "children": [],
+   "bbox": [
+    54.0,
+    71.2,
+    113.3,
+    87.7
+   ],
+   "block_id": "p2-b1",
+   "basis": "decimal numbering '2', bold and 12.0 pt against a body size of 10.0 pt"
+  },
+  {
+   "id": "s4",
+   "level": 1,
+   "number": "",
+   "title": "References",
+   "page": 2,
+   "parent": null,
+   "children": [],
+   "bbox": [
+    315.0,
+    145.2,
+    379.7,
+    161.7
+   ],
+   "block_id": "p2-b5",
+   "basis": "known section name, bold and 12.0 pt against a body size of 10.0 pt"
+  }
+ ],
+ "tables": [
+  {
+   "id": "t1",
+   "label": "Table 1",
+   "caption": "Table 1. Scores of three sample methods.",
+   "page": 1,
+   "bbox": [
+    315.0,
+    322.2,
+    558.0,
+    380.2
+   ],
+   "n_rows": 4,
+   "n_cols": 3,
+   "header_rows": 1,
+   "rows": [
+    [
+     "Method",
+     "Precision",
+     "Recall"
+    ],
+    [
+     "Alpha",
+     "0.91",
+     "0.88"
+    ],
+    [
+     "Beta",
+     "0.87",
+     "0.93"
+    ],
+    [
+     "Gamma",
+     "0.79",
+     "0.81"
+    ]
+   ],
+   "cells": [
+    {
+     "row": 1,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "text": "Method",
+     "header": true,
+     "bbox": [
+      319.0,
+      324.6,
+      351.0,
+      337.0
+     ]
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "text": "Precision",
+     "header": true,
+     "bbox": [
+      411.0,
+      324.6,
+      451.5,
+      337.0
+     ]
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "text": "Recall",
+     "header": true,
+     "bbox": [
+      491.0,
+      324.6,
+      517.5,
+      337.0
+     ]
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "text": "Alpha",
+     "header": false,
+     "bbox": [
+      319.0,
+      341.5,
+      342.0,
+      353.9
+     ]
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "text": "0.91",
+     "header": false,
+     "bbox": [
+      411.0,
+      341.5,
+      428.5,
+      353.9
+     ]
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "text": "0.88",
+     "header": false,
+     "bbox": [
+      491.0,
+      341.5,
+      508.5,
+      353.9
+     ]
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "text": "Beta",
+     "header": false,
+     "bbox": [
+      319.0,
+      353.5,
+      337.5,
+      365.9
+     ]
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "text": "0.87",
+     "header": false,
+     "bbox": [
+      411.0,
+      353.5,
+      428.5,
+      365.9
+     ]
+    },
+    {
+     "row": 3,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "text": "0.93",
+     "header": false,
+     "bbox": [
+      491.0,
+      353.5,
+      508.5,
+      365.9
+     ]
+    },
+    {
+     "row": 4,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "text": "Gamma",
+     "header": false,
+     "bbox": [
+      319.0,
+      365.5,
+      351.0,
+      377.9
+     ]
+    },
+    {
+     "row": 4,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "text": "0.79",
+     "header": false,
+     "bbox": [
+      411.0,
+      365.5,
+      428.5,
+      377.9
+     ]
+    },
+    {
+     "row": 4,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "text": "0.81",
+     "header": false,
+     "bbox": [
+      491.0,
+      365.5,
+      508.5,
+      377.9
+     ]
+    }
+   ],
+   "merged_cells": 0,
+   "markdown": "| Method | Precision | Recall |\n| --- | --- | --- |\n| Alpha | 0.91 | 0.88 |\n| Beta | 0.87 | 0.93 |\n| Gamma | 0.79 | 0.81 |",
+   "html": "<table>\n  <tr>\n    <th>Method</th>\n    <th>Precision</th>\n    <th>Recall</th>\n  </tr>\n  <tr>\n    <td>Alpha</td>\n    <td>0.91</td>\n    <td>0.88</td>\n  </tr>\n  <tr>\n    <td>Beta</td>\n    <td>0.87</td>\n    <td>0.93</td>\n  </tr>\n  <tr>\n    <td>Gamma</td>\n    <td>0.79</td>\n    <td>0.81</td>\n  </tr>\n</table>",
+   "confidence": "medium",
+   "issues": [],
+   "source": "rules",
+   "column_method": "white space shared by the rows",
+   "row_method": "text rows",
+   "evidence": {
+    "page": 1,
+    "bbox": [
+     315.0,
+     322.2,
+     558.0,
+     380.2
+    ],
+    "block_id": "p1-b13",
+    "method": "text-layer:pymupdf"
+   },
+   "caption_evidence": {
+    "page": 1,
+    "bbox": [
+     315.0,
+     304.5,
+     482.1,
+     316.9
+    ],
+    "block_id": "p1-b12",
+    "method": "text-layer:pymupdf"
+   }
+  }
+ ],
+ "equations": [
+  {
+   "id": "e1",
+   "number": "1",
+   "text": "a = b + c",
+   "page": 1,
+   "bbox": [
+    156.0,
+    319.5,
+    297.0,
+    333.2
+   ],
+   "block_id": "p1-b9",
+   "lines": 1,
+   "basis": "equation number (1) at the right edge, set apart from the text column, 40% mathematical symbols",
+   "evidence": {
+    "page": 1,
+    "bbox": [
+     156.0,
+     319.5,
+     297.0,
+     333.2
+    ],
+    "block_id": "p1-b9",
+    "method": "text-layer:pymupdf",
+    "snippet": "a = b + c"
+   },
+   "structure": "linear"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "label": "1",
+   "text": "[1] A. Author and B. Writer. A first work on page layout. Journal of Samples, 12:1-9, 2020.",
+   "year": "2020",
+   "doi": null,
+   "arxiv": null,
+   "page": 2,
+   "bbox": [
+    315.0,
+    166.3,
+    533.6,
+    189.7
+   ],
+   "block_ids": [
+    "p2-b6",
+    "p2-b7"
+   ],
+   "evidence": {
+    "page": 2,
+    "bbox": [
+     315.0,
+     166.3,
+     533.6,
+     189.7
+    ],
+    "block_id": "p2-b6",
+    "method": "text-layer:pymupdf",
+    "snippet": "[1] A. Author and B. Writer. A first work on page layout. Journal of Samples, 12:1-9, 202…"
+   }
+  },
+  {
+   "id": "r2",
+   "label": "2",
+   "text": "[2] C. Reader. Columns and the order of reading. In Proceedings of the Sample Conference, 2021.",
+   "year": "2021",
+   "doi": null,
+   "arxiv": null,
+   "page": 2,
+   "bbox": [
+    315.0,
+    190.3,
+    520.1,
+    213.7
+   ],
+   "block_ids": [
+    "p2-b8"
+   ],
+   "evidence": {
+    "page": 2,
+    "bbox": [
+     315.0,
+     190.3,
+     520.1,
+     213.7
+    ],
+    "block_id": "p2-b8",
+    "method": "text-layer:pymupdf",
+    "snippet": "[2] C. Reader. Columns and the order of reading. In Proceedings of the Sample Conference,…"
+   }
+  },
+  {
+   "id": "r3",
+   "label": "3",
+   "text": "[3] D. Parser. Tables with rules and without. Sample Press, 2022.",
+   "year": "2022",
+   "doi": null,
+   "arxiv": null,
+   "page": 2,
+   "bbox": [
+    315.0,
+    214.3,
+    550.1,
+    237.7
+   ],
+   "block_ids": [
+    "p2-b9"
+   ],
+   "evidence": {
+    "page": 2,
+    "bbox": [
+     315.0,
+     214.3,
+     550.1,
+     237.7
+    ],
+    "block_id": "p2-b9",
+    "method": "text-layer:pymupdf",
+    "snippet": "[3] D. Parser. Tables with rules and without. Sample Press, 2022."
+   }
+  }
+ ],
+ "answers": [
+  {
+   "question": "Which method has the highest recall in Table 1, and what is the value?",
+   "answer": "Beta, with a recall of 0.93",
+   "basis": "Table 1, row Beta, column Recall; the other rows read 0.88 (Alpha) and 0.81 (Gamma)",
+   "evidence": [
+    {
+     "id": "t1",
+     "table": "Table 1",
+     "page": 1,
+     "row": 3,
+     "col": 3,
+     "bbox": [
+      491.0,
+      353.5,
+      508.5,
+      365.9
+     ],
+     "text": "0.93",
+     "method": "text-layer:pymupdf"
+    },
+    {
+     "id": "t1",
+     "table": "Table 1",
+     "page": 1,
+     "row": 3,
+     "col": 1,
+     "bbox": [
+      319.0,
+      353.5,
+      337.5,
+      365.9
+     ],
+     "text": "Beta",
+     "method": "text-layer:pymupdf"
+    },
+    {
+     "page": 1,
+     "bbox": [
+      315.0,
+      322.2,
+      558.0,
+      380.2
+     ],
+     "block_id": "p1-b13",
+     "method": "text-layer:pymupdf",
+     "id": "t1",
+     "snippet": "Table 1. Scores of three sample methods.",
+     "caption_at": {
+      "page": 1,
+      "bbox": [
+       315.0,
+       304.5,
+       482.1,
+       316.9
+      ],
+      "block_id": "p1-b12"
+     }
+    }
+   ]
+  }
+ ],
+ "status": "success",
+ "evidence": [
+  {
+   "supports": "title",
+   "page": 1,
+   "bbox": [
+    95.0,
+    72.7,
+    518.1,
+    97.5
+   ],
+   "block_id": "p1-b1",
+   "method": "text-layer:pymupdf",
+   "snippet": "A Two Column Sample for Reading Order Checks"
+  },
+  {
+   "supports": "authors",
+   "page": 1,
+   "bbox": [
+    194.7,
+    106.2,
+    417.3,
+    121.3
+   ],
+   "block_id": "p1-b2",
+   "method": "text-layer:pymupdf",
+   "snippet": "Ada Lovelace, Alan Turing and Grace Hopper"
+  },
+  {
+   "supports": "affiliation",
+   "page": 1,
+   "bbox": [
+    207.7,
+    123.4,
+    404.3,
+    135.6
+   ],
+   "block_id": "p1-b3",
+   "method": "text-layer:pymupdf",
+   "snippet": "Department of Layout Studies, Sample University"
+  },
+  {
+   "supports": "abstract",
+   "page": 1,
+   "bbox": [
+    54.0,
+    165.8,
+    548.8,
+    201.6
+   ],
+   "block_id": "p1-b5",
+   "method": "text-layer:pymupdf",
+   "snippet": "This sample has a full-width abstract above two columns, a numbered equation, a ruled tab…"
+  },
+  {
+   "supports": "section Abstract",
+   "page": 1,
+   "bbox": [
+    54.0,
+    151.3,
+    94.6,
+    165.1
+   ],
+   "block_id": "p1-b4",
+   "id": "s1",
+   "method": "text-layer:pymupdf",
+   "snippet": "Abstract"
+  },
+  {
+   "supports": "section 1 Introduction",
+   "page": 1,
+   "bbox": [
+    54.0,
+    219.4,
+    134.0,
+    235.9
+   ],
+   "block_id": "p1-b6",
+   "id": "s2",
+   "method": "text-layer:pymupdf",
+   "snippet": "1 Introduction"
+  },
+  {
+   "supports": "section 2 Methods",
+   "page": 2,
+   "bbox": [
+    54.0,
+    71.2,
+    113.3,
+    87.7
+   ],
+   "block_id": "p2-b1",
+   "id": "s3",
+   "method": "text-layer:pymupdf",
+   "snippet": "2 Methods"
+  },
+  {
+   "supports": "section References",
+   "page": 2,
+   "bbox": [
+    315.0,
+    145.2,
+    379.7,
+    161.7
+   ],
+   "block_id": "p2-b5",
+   "id": "s4",
+   "method": "text-layer:pymupdf",
+   "snippet": "References"
+  },
+  {
+   "supports": "table Table 1",
+   "page": 1,
+   "bbox": [
+    315.0,
+    322.2,
+    558.0,
+    380.2
+   ],
+   "block_id": "p1-b13",
+   "id": "t1",
+   "method": "text-layer:pymupdf",
+   "snippet": "Table 1. Scores of three sample methods."
+  },
+  {
+   "supports": "equation (1)",
+   "page": 1,
+   "bbox": [
+    156.0,
+    319.5,
+    297.0,
+    333.2
+   ],
+   "block_id": "p1-b9",
+   "id": "e1",
+   "method": "text-layer:pymupdf",
+   "snippet": "a = b + c"
+  },
+  {
+   "supports": "footnote 1",
+   "page": 1,
+   "bbox": [
+    54.0,
+    718.4,
+    210.5,
+    729.4
+   ],
+   "block_id": "p1-b15",
+   "id": "fn1",
+   "method": "text-layer:pymupdf",
+   "snippet": "^{1} A footnote that belongs to the first column."
+  },
+  {
+   "supports": "reference 1",
+   "page": 2,
+   "bbox": [
+    315.0,
+    166.3,
+    533.6,
+    189.7
+   ],
+   "block_id": "p2-b6",
+   "id": "r1",
+   "method": "text-layer:pymupdf",
+   "snippet": "[1] A. Author and B. Writer. A first work on page layout. Journal of Samples, 12:1-9, 202…"
+  },
+  {
+   "supports": "reference 2",
+   "page": 2,
+   "bbox": [
+    315.0,
+    190.3,
+    520.1,
+    213.7
+   ],
+   "block_id": "p2-b8",
+   "id": "r2",
+   "method": "text-layer:pymupdf",
+   "snippet": "[2] C. Reader. Columns and the order of reading. In Proceedings of the Sample Conference,…"
+  },
+  {
+   "supports": "reference 3",
+   "page": 2,
+   "bbox": [
+    315.0,
+    214.3,
+    550.1,
+    237.7
+   ],
+   "block_id": "p2-b9",
+   "id": "r3",
+   "method": "text-layer:pymupdf",
+   "snippet": "[3] D. Parser. Tables with rules and without. Sample Press, 2022."
+  },
+  {
+   "id": "t1",
+   "table": "Table 1",
+   "page": 1,
+   "row": 3,
+   "col": 3,
+   "bbox": [
+    491.0,
+    353.5,
+    508.5,
+    365.9
+   ],
+   "text": "0.93",
+   "method": "text-layer:pymupdf",
+   "supports": "answers[0]"
+  },
+  {
+   "id": "t1",
+   "table": "Table 1",
+   "page": 1,
+   "row": 3,
+   "col": 1,
+   "bbox": [
+    319.0,
+    353.5,
+    337.5,
+    365.9
+   ],
+   "text": "Beta",
+   "method": "text-layer:pymupdf",
+   "supports": "answers[0]"
+  },
+  {
+   "page": 1,
+   "bbox": [
+    315.0,
+    322.2,
+    558.0,
+    380.2
+   ],
+   "block_id": "p1-b13",
+   "method": "text-layer:pymupdf",
+   "id": "t1",
+   "snippet": "Table 1. Scores of three sample methods.",
+   "caption_at": {
+    "page": 1,
+    "bbox": [
+     315.0,
+     304.5,
+     482.1,
+     316.9
+    ],
+    "block_id": "p1-b12"
+   },
+   "supports": "answers[0]"
+  }
+ ],
+ "uncertainty": [
+  {
+   "code": "nothing_flagged",
+   "severity": "info",
+   "message": "the checks of this run flagged nothing: all 2 pages have a text layer, all 665 extracted words are placed, and the numbers of sections, equations, figures, tables and references have no gaps. Not checked by the program: the wording of each block against the page by eye, and the meaning of formulas and figures"
+  }
+ ],
+ "full_text": "A Two Column Sample for Reading Order Checks\n\nAda Lovelace, Alan Turing and Grace Hopper\n\nDepartment of Layout Studies, Sample University\n\nAbstract\n\nThis sample has a full-width abstract above two columns, a numbered equation, a ruled table, a footnote and running heads. A correct parse reads the left column to its end before the right column and keeps the running heads out of the text.\n\n1 Introduction\n\nLEFT-ONE opens the column with information of the sample, and ends at the gutter.\n\nThe layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote.\n\na = b + c (1)\n\nLEFT-TWO follows the equation and closes the first column of the first page. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote.\n\nRIGHT-ONE starts the second column; it must be read after the whole first column. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote.\n\nTable 1. Scores of three sample methods.\n\nMethod\tPrecision\tRecall\nAlpha\t0.91\t0.88\nBeta\t0.87\t0.93\nGamma\t0.79\t0.81\n\nRIGHT-TWO comes after the table and ends the first page. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote.\n\n^{1} A footnote that belongs to the first column.\n\n2 Methods\n\nLEFT-THREE begins the second page in the first column. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote.\n\nLEFT-FOUR is the last paragraph of the first column. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote.\n\nRIGHT-THREE is the last body paragraph of the sample. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote.\n\nReferences\n\n[1] A. Author and B. Writer. A first work on page layout. Journal of Samples, 12:1-9, 2020.\n\n[2] C. Reader. Columns and the order of reading. In Proceedings of the Sample Conference, 2021.\n\n[3] D. Parser. Tables with rules and without. Sample Press, 2022.",
+ "status_reason": "all 2 pages were read (2 from the text layer, 0 by OCR) and every extracted word is placed",
+ "summary": {
+  "file": "sample-two-column.pdf",
+  "pages": 2,
+  "read_by": "pymupdf",
+  "title": "A Two Column Sample for Reading Order Checks",
+  "authors": [
+   "Ada Lovelace",
+   "Alan Turing",
+   "Grace Hopper"
+  ],
+  "language": "en",
+  "columns_by_page": [
+   2,
+   2
+  ],
+  "counts": {
+   "blocks": 24,
+   "sections": 4,
+   "tables": 1,
+   "figures": 0,
+   "equations": 1,
+   "footnotes": 1,
+   "references": 3,
+   "furniture": 4
+  },
+  "blocks_by_role": {
+   "abstract": 1,
+   "affiliation": 1,
+   "authors": 1,
+   "equation": 1,
+   "footnote": 1,
+   "heading": 4,
+   "paragraph": 8,
+   "reference": 4,
+   "table": 1,
+   "table_caption": 1,
+   "title": 1
+  },
+  "word_coverage": 1.0,
+  "pages_read_by_ocr": 0
+ },
+ "sources": [
+  {
+   "id": "src-1",
+   "kind": "input document",
+   "file": "sample-two-column.pdf",
+   "path": "/tmp/pt-example/input/sample-two-column.pdf",
+   "sha256": "323bbe738d02efb4caa42a9e9abea1c1c5aae0d4b638a497e59a642675c2ca40",
+   "bytes": 9201,
+   "pages": 2,
+   "read_by": "pymupdf 1.27.2.3",
+   "locator": "page numbers are 1-based PDF pages; boxes are x0,y0,x1,y1 in PDF points, origin top left"
+  }
+ ],
+ "change_log": [
+  {
+   "step": "extract",
+   "by": "PaperTrace 1.0.0",
+   "at": "2026-12-01T16:34:38+0800",
+   "change": "words read with pymupdf; ligatures expanded, soft hyphens and zero-width characters removed"
+  },
+  {
+   "step": "page furniture",
+   "by": "PaperTrace",
+   "at": "2026-12-01T16:34:38+0800",
+   "change": "4 header, footer and page-number rows kept out of the body text and listed separately"
+  },
+  {
+   "step": "line joining",
+   "by": "PaperTrace",
+   "at": "2026-12-01T16:34:38+0800",
+   "change": "1 words broken by a hyphen at a line end were joined; the original lines stay in document.json under blocks[].lines"
+  },
+  {
+   "step": "set",
+   "by": "agent",
+   "at": "2026-12-01T16:34:39+0800",
+   "field": "answers",
+   "change": "value written from the parsed document following task.md",
+   "evidence": [
+    "t1 r3 c3",
+    "t1 r3 c1",
+    "t1"
+   ],
+   "quoted": [
+    "t1 r3 c1",
+    "t1 r3 c3"
+   ]
+  }
+ ],
+ "quality": {
+  "pages": {
+   "total": 2,
+   "with_text_layer": 2,
+   "read_by_ocr": 0,
+   "without_text": []
+  },
+  "coverage": {
+   "words_extracted": 665,
+   "words_in_blocks": 635,
+   "words_in_tables": 12,
+   "words_in_figures": 0,
+   "words_in_page_furniture": 18,
+   "words_accounted": 665,
+   "share": 1.0,
+   "note": "words the backend reported against words placed in blocks, tables, figures and page furniture; a word that scripts were merged into counts once"
+  },
+  "reading_order": {
+   "pages_with_columns": 2,
+   "columns_by_page": [
+    2,
+    2
+   ],
+   "text_rows": 62,
+   "rows_shared_by_columns": 13,
+   "share": 0.2097,
+   "meaning": "rows whose words belong to two or more columns: a reading sorted by position alone joins them into one line; here each column is read on its own"
+  },
+  "repairs": {
+   "furniture_rows_kept_out_of_body": 4,
+   "hyphenated_line_breaks_joined": 1,
+   "paragraphs_linked_across_columns_or_pages": 0,
+   "figure_label_words_kept_out_of_body": 0,
+   "sideways_margin_texts_kept_out_of_body": 0
+  },
+  "counts": {
+   "blocks": 24,
+   "by_role": {
+    "abstract": 1,
+    "affiliation": 1,
+    "authors": 1,
+    "equation": 1,
+    "footnote": 1,
+    "heading": 4,
+    "paragraph": 8,
+    "reference": 4,
+    "table": 1,
+    "table_caption": 1,
+    "title": 1
+   },
+   "sections": 4,
+   "tables": 1,
+   "figures": 0,
+   "equations": 1,
+   "footnotes": 1,
+   "references": 3,
+   "furniture": 4
+  },
+  "checks": [
+   {
+    "check": "section_numbers",
+    "ok": true,
+    "detail": "top-level sections 1, 2"
+   },
+   {
+    "check": "equation_numbers",
+    "ok": true,
+    "detail": "1 numbered equations, highest (1)"
+   },
+   {
+    "check": "figure_labels",
+    "ok": true,
+    "detail": "no numbered figure captions"
+   },
+   {
+    "check": "table_labels",
+    "ok": true,
+    "detail": "1 labelled, highest 1"
+   },
+   {
+    "check": "reference_numbers",
+    "ok": true,
+    "detail": "3 numbered entries, highest [3]"
+   }
+  ],
+  "timing": {
+   "extract": 0.89,
+   "ocr": 0.0,
+   "layout": 0.1,
+   "roles": 0.01,
+   "total_seconds": 1.05
+  }
+ },
+ "handover": [
+  {
+   "severity": "info",
+   "check": "nothing was flagged for a person to check first"
+  }
+ ],
+ "artifacts": {
+  "result_json": "/tmp/pt-example/output/result.json",
+  "document_json": "/tmp/pt-example/output/document.json",
+  "document_md": "/tmp/pt-example/output/document.md",
+  "evidence_index": "/tmp/pt-example/output/evidence_index.md",
+  "tables": [
+   "tables/t1.md"
+  ],
+  "page_overlays": [
+   "pages/page-001.png",
+   "pages/page-002.png"
+  ],
+  "run_log": "/tmp/pt-example/output/run_log.txt"
+ },
+ "tool": {
+  "name": "PaperTrace",
+  "version": "1.0.0",
+  "backend": "pymupdf",
+  "backend_version": "1.27.2.3",
+  "environment": {
+   "note": "left out of the example: the PDF tools found on the machine that ran it"
+  }
+ },
+ "contract_report": {
+  "contract_found": true,
+  "contract_key": "output_contract",
+  "case_file": "/tmp/pt-example/input/case.json",
+  "task_file": "/tmp/pt-example/input/task.md",
+  "fields": [
+   {
+    "field": "title",
+    "filled": "from the parse: title"
+   },
+   {
+    "field": "sections",
+    "filled": "from the parse: sections"
+   },
+   {
+    "field": "tables",
+    "filled": "from the parse: tables"
+   },
+   {
+    "field": "equations",
+    "filled": "from the parse: equations"
+   },
+   {
+    "field": "references",
+    "filled": "from the parse: references"
+   },
+   {
+    "field": "answers",
+    "filled": "by the agent",
+    "contract_says": "\"array of {question, answer, basis, evidence}\""
+   },
+   {
+    "field": "status",
+    "filled": "from the parse: status"
+   },
+   {
+    "field": "evidence",
+    "filled": "from the parse: evidence"
+   },
+   {
+    "field": "uncertainty",
+    "filled": "from the parse: uncertainty"
+   }
+  ],
+  "needs_agent": [],
+  "notes": [],
+  "named_files": [],
+  "added": [
+   [
+    "full_text",
+    "the whole text in reading order, without page furniture; the contract names no field for the text, and a task may ask for it"
+   ]
+  ],
+  "parse_status": "success",
+  "parse_reason": "all 2 pages were read (2 from the text layer, 0 by OCR) and every extracted word is placed",
+  "status_field": "status",
+  "status_spec": "success | partial | failed",
+  "questions": {
+   "count": 1,
+   "field": "answers",
+   "keys": [
+    "question",
+    "answer",
+    "evidence",
+    "basis"
+   ],
+   "file": "/tmp/pt-example/work/answers.json"
+  }
+ },
+ "finalized": {
+  "at": "2026-12-01T16:34:40+0800",
+  "by": "PaperTrace 1.0.0",
+  "complete": true,
+  "open_errors": [],
+  "warnings": []
+ }
+}

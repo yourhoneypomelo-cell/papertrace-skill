@@ -1,0 +1,8 @@
+[
+  {
+    "question": "Which method has the highest recall in Table 1, and what is the value?",
+    "answer": "[[t1 r3 c1]], with a recall of [[t1 r3 c3]]",
+    "basis": "Table 1, row Beta, column Recall; the other rows read 0.88 (Alpha) and 0.81 (Gamma)",
+    "evidence": ["t1 r3 c3", "t1 r3 c1", "t1"]
+  }
+]

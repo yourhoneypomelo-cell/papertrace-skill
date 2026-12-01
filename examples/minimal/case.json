@@ -1,0 +1,18 @@
+{
+  "case_id": "example-minimal-001",
+  "note": "EXAMPLE case of the PaperTrace skill, built on a generated two-column sample. It is not a contest case.",
+  "materials": [
+    {"kind": "pdf", "path": "sample-two-column.pdf"}
+  ],
+  "output_contract": {
+    "title": "string",
+    "sections": "array",
+    "tables": "array",
+    "equations": "array",
+    "references": "array",
+    "answers": "array of {question, answer, basis, evidence}",
+    "status": "success | partial | failed",
+    "evidence": "array",
+    "uncertainty": "array"
+  }
+}
