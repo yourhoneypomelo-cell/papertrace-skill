@@ -876,7 +876,11 @@ def formula_line(line):
     # Chinese has no words that a pattern of letters would know as prose: six characters of it are a
     # sentence, not the label of a formula ("金阴极:" before a reaction is three)
     if sum(cjk_count(w.text) for w in line.words) >= 6:
-        return False
+        # the cases of a formula may carry short labels in parentheses, "(电解质域)", "(阳极催化层)" (hgxb-44591,
+        # (21)): in a line whose parts stand over each other they are no prose
+        bare = re.sub("[(\uff08][^()\uff08\uff09]{1,12}[)\uff09]", "", line.text)
+        if not line.stacked or cjk_count(bare) >= 6:
+            return False
     if line.text.lstrip().startswith(("\u5f0f\u4e2d", "\u5176\u4e2d")):
         return False                # "式中，0 ≤ α ≤ 1/2 ，L1 > 0" names the symbols: prose (buct-16450, (4))
     # the row of tall brackets over the terms of a formula, with the exponent of a bracket: "{ }", "[ ( )2 ]",

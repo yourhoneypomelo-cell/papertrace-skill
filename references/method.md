@@ -255,6 +255,9 @@ journals showed (cje-2026.04.04.001, buct-16450, hgxb-44578):
 | A limit set with a wider gap inside it (`0 ≤ t ≤ T`) | One limit, when only the whole of it is centred under the operator |
 | What goes on directly after a script on its line (`1/2 + α`) | Part of that script |
 | An equation number touching the end of a fraction bar as wide as the column | The number of that formula |
+| A number left as a block of its own at the lower right of a matrix across both columns, other blocks read in between | The number of that matrix |
+| Cases of a formula with short Chinese labels in parentheses ("(电解质域)") on a line whose parts stand over each other | A formula line: the labels are no prose |
+| The private-use sign U+E02E of the Founder face FZS_Extra_MPS | The double bar of a norm, ‖ |
 
 A line of
 running text that holds a small fraction, a root or an operator with limits is written in the

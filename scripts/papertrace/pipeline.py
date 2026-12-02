@@ -724,6 +724,35 @@ def _join_caption_lines(blocks, S):
     return out
 
 
+def attach_lone_numbers(blocks, P):
+    """An equation number left as a block of its own beside an equation that has none, with other blocks between
+    them in the reading order: the matrix of formula (16) of buct-16470 runs across both columns, its number
+    stands at its lower right corner, and the caption of a figure and a paragraph were read in between. The
+    number goes to the equation whose right side it stands at, within its height or just under it."""
+    S = P.S
+    hosts = [b for b in blocks if b.role == "equation" and not b.flags.get("number") and b.ref is None]
+    out = list(blocks)
+    for b in blocks:
+        if b.role == "equation" or not _number_only(b):
+            continue
+        host = next((e for e in hosts if e.page == b.page and (
+            classify.beside_number(e, b)
+            or (0 <= b.y0 - e.y1 <= 0.6 * S and b.x0 > (e.x0 + e.x1) / 2.0 and b.x1 >= e.x1 - S))), None)
+        if host is None:
+            continue
+        merged = Block(host.lines + b.lines, host.page)
+        merged.column = host.column
+        merged.role = "equation"
+        number, body = classify.equation_body(merged)
+        merged.flags["number"] = number
+        merged.flags["body"] = body
+        merged.basis = "equation number (%s) at the right of the formula, read apart from it, %s" % (number, host.basis)
+        out[out.index(host)] = merged
+        out.remove(b)
+        hosts.remove(host)
+    return out
+
+
 def merge_equation_parts(blocks, P):
     """Join the pieces of one displayed equation that the line builder left apart.
 
@@ -1142,6 +1171,7 @@ def _parse_pages(doc, data, pages, path, password, run, ocr_lang, uncertain):
     for info in page_info:
         info["blocks"] = merge_caption_pairs(info["blocks"], S)
         info["blocks"] = merge_equation_parts(info["blocks"], P)
+        info["blocks"] = attach_lone_numbers(info["blocks"], P)
         try:
             info["blocks"] = mark_algorithms(info["blocks"], rules_by_page.get(info["pd"].index, ()), P)
         except Exception as exc:

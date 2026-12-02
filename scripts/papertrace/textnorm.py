@@ -204,9 +204,15 @@ def is_piece_font(name):
 
 def symbol_piece(c):
     """The piece of a tall bracket, brace or integral that a letter of codes 0xE6 to 0xFE stands for in such a
-    face, or c itself."""
+    face, a sign the face keeps in the private-use area, or c itself."""
     o = ord(c) if len(c) == 1 else 0
+    if o in _PIECE_PUA:
+        return _PIECE_PUA[o]
     return _SYMBOL_HIGH[o - 0xA0] if 0xE6 <= o <= 0xFE else c
+
+
+# the double bar of a norm, ||p - p_obs|| in formulas (4), (6), (8) and (9) of buct-16480 (北京化工大学学报)
+_PIECE_PUA = {0xE02E: "\u2016"}
 
 
 def _tex_code(code):
