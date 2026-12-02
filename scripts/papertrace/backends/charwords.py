@@ -22,7 +22,7 @@ from ..formula import limits_of, wide_spans
 from ..ir import Word
 from ..textnorm import (ACCENTS, BIG_SIGNS, PIECE_CHARS, ROOT, bracket_of, clean_char, compose, ends_name,
                         font_facts, founder_char, is_extension_font, is_founder_font, is_piece_font, is_symbol_font,
-                        is_tex_font, limit_name, math_char, math_ratio, symbol_piece)
+                        is_tex_font, limit_name, math_char, math_ratio, symbol_piece, symbol_pua)
 
 SCRIPT_RATIO = 0.86      # a script is at most this share of the main size
 RAISE = 0.12             # baseline shift, in main sizes, that makes a superscript
@@ -96,6 +96,8 @@ def chars_to_words(chars, page, bars=None, notes=None):
                 t = put_back
         elif pieces[font]:
             t = "".join(symbol_piece(ch) for ch in t)
+        elif "\uf020" <= t[:1] <= "\uf0fe":
+            t = "".join(symbol_pua(font, ch) for ch in t)
         size = float(size) if size else max(1.0, y1 - y0)
         ry = float(base) if base is not None else float(y1)
         if t == "\u2043" and recs and recs[-1][TEXT][-1:].isalnum() and abs(recs[-1][RY] - ry) <= 0.2 * size \

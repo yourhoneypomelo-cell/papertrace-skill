@@ -168,6 +168,18 @@ _SYMBOL_HIGH = ("\u20ac\u03d2\u2032\u2264\u2044\u221e\u0192\u2663\u2666\u2665\u2
 _SYMBOL_FONT = re.compile(r"^symbol(mt|ps)?(,|-|$)", re.I)
 
 
+def symbol_pua(font, c):
+    """The character of the Symbol font for c, where Word and MathType store its code in the private-use area as
+    U+F020 to U+F0FE ("\uf03d" for "=", "\uf0e5" for the sum); c itself for other fonts and characters. The
+    formulas of 工程科学学报 (cje-20260717) were letters and private-use signs, and none of them was a formula."""
+    o = ord(c) if len(c) == 1 else 0
+    if 0xF020 <= o <= 0xF0FE:
+        mapped = symbol_char(font, o - 0xF000)
+        if mapped and mapped != "\ufffd":
+            return mapped
+    return c
+
+
 def symbol_char(font, code):
     """The character a code stands for in the Symbol font, or None for other fonts and codes."""
     if not _SYMBOL_FONT.search((font or "").split("+")[-1]):
@@ -274,6 +286,8 @@ def math_char(c, font):
     "Delta" the increment sign, and the lunate epsilon of Computer Modern an o with ogonek. In
     these fonts they are the Greek letters.
     """
+    if "\uf020" <= c <= "\uf0fe":
+        c = symbol_pua(font, c)
     if c == "\u01eb":
         return "\u03f5"
     if c == "\u00b5":

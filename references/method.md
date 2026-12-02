@@ -154,6 +154,12 @@ the bullet of a list. Founder also sets a thin space after the point of a sectio
 which the file stores: the number is read as 1.2 and the text keeps the space as printed. Its Western
 faces named NEU-HZ are bold and NEU-BX or NEU-BZ-Italic italic, as the older names E-HZ and E-BX are.
 
+A Chinese page keeps every line on one grid and sets no white around a displayed formula, and the short
+last line of a sentence can be as indented as the formula under it. A line of Chinese prose (six Chinese
+characters or more, or a line that opens with 式中 or 其中) and a formula set on a line of its own (indented,
+numbered at the margin, or without a Chinese character) are never one block. An equation number printed
+after a stray copy of itself ("1(1)") is read as that number.
+
 Between the title and the abstract, Chinese names set with full-width commas and no blank ("宁文婧，陈黎，
 陶文铨") are a row of names. A block in the type of the text that goes on directly after "图2" or "表3" with
 a Chinese character or a bracket ("图2中精馏区域 ...", "图7（a）可知") is a sentence that names the figure,
@@ -187,6 +193,7 @@ around a fraction or a radicand, the brace that closes the cases of a definition
 | A stroke printed over a relation sign | The negated sign: `∉` |
 | A root sign with its origin at its top (TeX symbol fonts) | Seated on the baseline of what stands under the bar over the radicand; the radicand ends where that bar ends |
 | The pieces of a tall bracket, stacked over each other | One bracket as tall as the stack, also where MathType or Founder repeat the middle piece far over itself |
+| Signs of the Symbol font that Word and MathType store in the private-use area, U+F020 to U+F0FE ("\uf03d" for "=", "\uf0e5" for the sum) | Read by their code in the Symbol font, only where the face is Symbol; Wingdings and other faces keep their codes |
 | The Founder math face FZS_Extra_MPS, whose bracket and brace pieces have no Unicode value and come out as the Latin letters with the same codes ("é" for the top of a left bracket) | Read by their code in the Symbol font, then stacked as above |
 | A ligature that the PDF maps to two letters, reported as one letter with the whole width and one with none | Kept in order: "first", not "fri st" |
 | An underscore drawn as a short rule on the baseline, because the font has none: "conv3", a rule, "1" | The character `_` at the place of the rule: `conv3_1`, `very_deep` in an address. An underline lies under its letters, a fraction bar and a minus sign above the baseline; they are left alone |

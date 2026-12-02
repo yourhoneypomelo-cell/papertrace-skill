@@ -36,7 +36,8 @@ HARD_MARKER_RE = re.compile(
 NUMBERED_RE = re.compile(r"^\d{1,2}\.\s+[A-Z\u4e00-\u9fff(\"\u201c]")
 ABBREV_END = re.compile(r"\b(?:Figs?|Secs?|Eqs?|Tabs?|Nos?|Refs?|Vol|Ch|Chap|pp?|vs|cf|al|Alg|Thm|Prop|Def|Lem|Cor|App)\.$",
                         re.I)
-EQNUM_RE = re.compile(r"^[\(\uff08\[]\s*(?:Eq\.?\s*)?([A-Z]?\d+(?:[.\-\u2013]\d+)*[a-z]?|[A-Z]\.\d+)\s*[\)\uff09\]]$")
+# an equation number; some journals print it after a stray copy of itself ("1(1)", 工程科学学报 cje-20260717)
+EQNUM_RE = re.compile(r"^(?:\d{1,3}(?=[\(\uff08]\s*\d))?[\(\uff08\[]\s*(?:Eq\.?\s*)?([A-Z]?\d+(?:[.\-\u2013]\d+)*[a-z]?|[A-Z]\.\d+)\s*[\)\uff09\]]$")
 # the number of an article with the page inside it, as journals without running page numbers print it: "050501-12"
 ARTICLE_PAGE_RE = re.compile(r"^\s*(\d{4,8}\s*[-\u2013]\s*\d{1,3})\s*$")
 PAGENUM_RE = re.compile(r"^[\-\u2013\u2014\s|·]*(?:page\s*|p\.\s*|第\s*)?(\d{1,4})(?:\s*(?:of|/|页\s*共)\s*\d{1,4})?\s*(?:页)?[\-\u2013\u2014\s|·]*$", re.I)
@@ -887,6 +888,24 @@ def _apart(line, P):
     return is_display(line, P) or formula_line(line)
 
 
+def _chinese_text_line(line):
+    """A line of Chinese prose: six characters or more of Chinese, which formula_line takes for a sentence, or the
+    line after a formula that explains its symbols ("式中，0 ≤ α ≤ 1/2，L_1 > 0")."""
+    if line.ref is not None:
+        return False
+    return sum(cjk_count(w.text) for w in line.words) >= 6 or line.text.lstrip().startswith(("式中", "其中"))
+
+
+def _set_formula(line, P):
+    """A formula set on a line of its own: indented on both sides, indented on the left, with its number at the
+    margin, or without one Chinese character (where every line of the page is a leaf of its own, the edges of
+    the leaf are those of the line, and an indent does not show)."""
+    if not formula_line(line) or line.text.lstrip().startswith(("式中", "其中")):
+        return False
+    return (is_display(line, P) or bool(tail_number(line)) or line.x0 - line.col_x0 >= 1.2 * line.size
+            or sum(cjk_count(w.text) for w in line.words) == 0)
+
+
 def _lone_number(line):
     """A line that holds nothing but an equation number at the right edge of its column."""
     return (EQNUM_RE.match(line.text.strip()) is not None and line.x1 >= line.col_x1 - 2.0
@@ -1068,6 +1087,11 @@ def group_blocks(lines, P):
             elif _marker_kind(p.text) is not None and _marker_kind(c.text) is None and not ends_sentence(p.text) \
                     and 0 < c.x0 - p.x0 <= 2.5 * c.size:
                 brk = False     # the second line of a list item hangs under its text; short, it looks set apart
+            elif (_chinese_text_line(p) and _set_formula(c, P)) or (_chinese_text_line(c) and _set_formula(p, P)):
+                # a Chinese page keeps its lines on one grid and sets no white around a displayed formula: the
+                # short last line of a sentence ("本文考虑如下非自治随机微分方程") is as indented as the formula
+                # under it, and the two were one paragraph, so 33 equation numbers of 15 papers were missing
+                brk = True
             elif not hanging and _apart(c, P) != _apart(p, P) and abs(c.x0 - p.x0) > 0.5 * c.size \
                     and not (c.bold and p.bold):
                 brk = True      # a displayed formula and text; two bold lines are one heading, however centred
