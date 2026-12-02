@@ -789,8 +789,9 @@ def tail_number(line):
     last = max(line.words, key=lambda w: w.x1)
     if len(line.words) >= 3 and EQNUM_RE.match(last.text) and last.x1 >= line.col_x1 - 2.0:
         # a full-width bracket carries its own blank half, so "（13）" set close after a formula as wide
-        # as the column still stands apart (buct-16450)
-        need = 0.0 if last.text[:1] == "\uff08" else 0.4 * last.size
+        # as the column still stands apart (buct-16450). A line whose parts stand over each other is a formula,
+        # and its number may touch the end of a fraction bar as wide as the column (hgxb-44578, (20))
+        need = 0.0 if last.text[:1] == "\uff08" or line.stacked else 0.4 * last.size
         if last.x0 - max(w.x1 for w in line.words if w is not last) >= need:
             return [last]
     # the number set against the end of the formula in one word, in full-width brackets: "C（1）", "}（8）"

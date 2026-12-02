@@ -241,7 +241,22 @@ A rule is a fraction bar only when something stands directly over it and directl
 nothing of that runs past its ends, and both parts are mathematics or the rule lies on the axis
 of a formula. An underlined word and the rule over a footnote are therefore not bars. What stands
 beyond the end of a bar is no script of its numerator or denominator: in exp(−9/2 ∑_{j=1}^{m} ...)
-the limit j=1, low and small just after the 2, stays with the sum. A line of
+the limit j=1, low and small just after the 2, stays with the sum. Further rules that the Chinese
+journals showed (cje-2026.04.04.001, buct-16450, hgxb-44578):
+
+| On the page | How it is read |
+| --- | --- |
+| Glyphs of the TeX extension font (txex, cmex): tall brackets and their pieces | The box of the glyph outline, which hangs below its origin, not the box of a letter on its line |
+| Scripts in a Founder face (NEU-BZ) whose box is 2.4 times their size | A box of the type size on the baseline; the letters of the line keep theirs |
+| Tall parentheses beside a fraction | No words of a line of text: they do not make the fraction a line |
+| A numerator in a text face with scripts (`Ex_{j}^{k}`) | Mathematics: the scripts are no part of a word |
+| A bar of 3 pt beside a tall bracket | The bracket does not stand over the bar; the denominator is no script of the bracket |
+| A limit under a sum drawn larger than its type, up to half a type size under its ink | The limit of that sum |
+| A limit set with a wider gap inside it (`0 ≤ t ≤ T`) | One limit, when only the whole of it is centred under the operator |
+| What goes on directly after a script on its line (`1/2 + α`) | Part of that script |
+| An equation number touching the end of a fraction bar as wide as the column | The number of that formula |
+
+A line of
 running text that holds a small fraction, a root or an operator with limits is written in the
 same way (`formulas_in_text`), so the sentence is not torn apart. The rows as printed are kept in
 `blocks[].lines[].rows`, and `rebuilt` on that line says what was written on one line.
@@ -459,7 +474,8 @@ The shape of `case.json` is the task author's choice, so nothing is assumed abou
   Words of a long paragraph are named after the id and a colon (`[[p7-b13: on two GPUs]]`) and
   are put in once the block is seen to hold them. A paragraph named in parentheses is a citation
   and stays an id: in a trial, a model that meant "see p7-b13" got two whole paragraphs set in
-  parentheses inside its answer.
+  parentheses inside its answer. A value that names no evidence rests on what it quotes: the
+  quoted items become its evidence, with page and box.
 
 ## The questions of the task
 

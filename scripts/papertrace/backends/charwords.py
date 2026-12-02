@@ -690,7 +690,10 @@ def _same_side(m, part, bars):
         return False
     b = bars[n]
     pad = 0.25 * m.size + 1.0
-    if m.x1 < b.x0 - pad or m.x0 > b.x1 + pad or (m.x0 + m.x1) / 2.0 < b.x0 - pad or (m.x0 + m.x1) / 2.0 > b.x1 + pad:
+    # the middle of m lies over the bar: a short bar does not reach the tall bracket beside it, as the 3 pt
+    # bar of the exponent 1/2 after "]" in cje-2026.04.04.001, (1)
+    mid = min(pad, 0.25 * (b.x1 - b.x0) + 0.5)
+    if m.x1 < b.x0 - pad or m.x0 > b.x1 + pad or (m.x0 + m.x1) / 2.0 < b.x0 - mid or (m.x0 + m.x1) / 2.0 > b.x1 + mid:
         return False
     if side > 0:
         return m.top >= b.y0 - 0.3 * m.size

@@ -22,6 +22,8 @@ from .textnorm import BIG_SIGNS, FUNCTION_NAMES, ROOT, join_words, limit_name
 
 GAP = 0.6           # a numerator or denominator is at most this many type sizes away from its bar
 LIMIT_GAP = 0.35    # a limit is at most this many type sizes away from its sign
+LIMIT_GAP_UNDER = 0.5   # under a sign that the page draws larger than its type: the limit j=1 of a sum in
+#                         cje-2026.04.04.001, (12), stands 0.44 type sizes under the box of its ink
 
 
 class _Piece:
@@ -291,7 +293,7 @@ def limit_parts(op, span, pool, mids=()):
         if any(abs(p.cx - m) < abs(p.cx - mid) for m in mids):
             continue
         dy = p.base - op.base
-        if 0.3 * big <= dy <= 2.2 * big and p.top - op.bottom <= LIMIT_GAP * big:
+        if 0.3 * big <= dy <= 2.2 * big and p.top - op.bottom <= (LIMIT_GAP_UNDER if op.ink else LIMIT_GAP) * big:
             under.append(p)
         elif sign and 0.3 * big <= -dy <= 2.2 * big and op.top - p.bottom <= 0.15 * big:
             over.append(p)
@@ -308,12 +310,17 @@ def limit_parts(op, span, pool, mids=()):
             else:
                 bands.append([p])
         for row in (sorted(band, key=lambda p: p.x0) for band in bands):
-            runs = [[row[0]]]
-            for p in row[1:]:
-                if p.x0 - max(q.x1 for q in runs[-1]) <= 0.35 * p.size:
-                    runs[-1].append(p)
-                else:
-                    runs.append([p])
+            runs = []
+            # tight runs, and loose ones: "0 ≤ t ≤ T" under sup in buct-16450 (Lemma 1) is set with a gap of
+            # 0.37 type sizes after its first sign, and only the whole of it is centred under the operator
+            for gap in (0.35, 0.6):
+                cut = [[row[0]]]
+                for p in row[1:]:
+                    if p.x0 - max(q.x1 for q in cut[-1]) <= gap * p.size:
+                        cut[-1].append(p)
+                    else:
+                        cut.append([p])
+                runs.extend(cut)
             for run in runs:
                 x0, x1 = run[0].x0, max(p.x1 for p in run)
                 off = abs((x0 + x1) / 2.0 - mid)
@@ -403,9 +410,20 @@ def _mathy(words):
     for w in words:
         if getattr(w, "math", False):
             continue
-        if any(run.lower() not in FUNCTION_NAMES for run in _WORD.findall(w.text)):
+        # the scripts of a letter are no part of a word: Ex_{j}^{k} is E and x, not the word "Exjk"
+        # (cje-2026.04.04.001, (20), set in a text face)
+        text = getattr(w, "markup", None) or w.text
+        while True:
+            bare = _SCRIPT.sub("", text)
+            if bare == text:
+                break
+            text = bare
+        if any(run.lower() not in FUNCTION_NAMES for run in _WORD.findall(text)):
             return False
     return True
+
+
+_SCRIPT = re.compile(r"[_^]\{[^{}]*\}")
 
 
 def _on_axis(bar, pool, parts):
@@ -449,8 +467,11 @@ def _in_text(bar, parts, rows, claimed):
         # measured on the smallest part: a root sign keeps its full size in a small denominator
         ref = min(part, key=lambda p: p.size)
         base, size = ref.base, ref.size
+        # a tall bracket stands across the rows of the formula, not on the line of one part: the parentheses
+        # around exp(−9/2 ∑ ...) of cje-2026.04.04.001, (20), are no words of a line of text
         beside = [w for w in words if id(w) not in claimed and abs(w.base - base) <= 0.3 * size
-                  and 0.9 * size <= w.size <= 1.2 * size and (w.x1 < bar.x0 or w.x0 > bar.x1)]
+                  and 0.9 * size <= w.size <= 1.2 * size and (w.x1 < bar.x0 or w.x0 > bar.x1)
+                  and not getattr(w, "ink", False)]
         if len(beside) >= 3:
             return True
     return False
@@ -601,6 +622,13 @@ def linearize(words, bars):
     scripts = {}
     loose = []
     for p in sorted(extra, key=lambda p: p.x0):
+        # what goes on directly after a script on its line is part of that script: the α of the exponent
+        # 1/2 + α of buct-16450, (3), stands one type size away from the letter the exponent belongs to
+        after = next((k for k, ss in scripts.items() if abs(p.base - ss[-1].base) <= 0.3 * max(p.size, ss[-1].size)
+                      and -0.25 * p.size <= p.x0 - ss[-1].x1 <= 0.6 * p.size), None)
+        if after is not None:
+            scripts[after].append(p)
+            continue
         best = None
         for r in main:
             for q in r:

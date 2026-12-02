@@ -813,6 +813,16 @@ def apply_set(result, doc, field, value, evidence_ids=None, note=None, by="agent
                         "`show` prints the block: %s" % "; ".join(lost[:8]))
     if slips:
         msgs.append("these look like ids but match nothing, left as written: %s" % ", ".join(slips[:12]))
+    if not evidence_ids and not inner and quoted:
+        # a value written of quotations rests on what it quotes: ["[[p4-b6: Task #1: Masked LM]]", ...] set
+        # without --evidence had no page, and the line NEXT went on to the next field (gpt-6-luna, bert-fields)
+        evidence_ids = []
+        for label, ident in zip(quoted, quoted_ids):
+            pick = label if locators_for(doc, [label])[0] else ident
+            if pick not in evidence_ids:
+                evidence_ids.append(pick)
+        msgs.append("%d quoted item%s became locators of its evidence: %s" % (
+            len(evidence_ids), "" if len(evidence_ids) == 1 else "s", ", ".join(evidence_ids[:12])))
     locs, missing = locators_for(doc, evidence_ids) if evidence_ids else ([], [])
     if missing:
         msgs.append("unknown ids, no locator added: %s" % ", ".join(missing))

@@ -201,6 +201,8 @@ def _read_text(page, flags, index):
     raw = page.get_text("rawdict", flags=flags)
     chars = []
     unknown = []        # (index in chars, origin x, origin y) of extension-font glyphs without Unicode
+    brackets = []       # the same for every glyph of the extension font
+    tall = []           # indices of characters whose box is far taller than their type
     rotated = []
     fontflags = {}
     sample = []
@@ -240,14 +242,71 @@ def _read_text(page, flags, index):
                         h = hang * size
                         chars.append((c, x0, oy, x1, oy + h, size, font, oy + h / 2.0 + 0.25 * size, True))
                     else:
+                        if not extension and size > 0 and y1 - y0 > 1.6 * size:
+                            tall.append(len(chars))
                         chars.append((c, x0, y0, x1, y1, size, font, ch["origin"][1]))
+                    if extension and not c.isspace():
+                        brackets.append((len(chars) - 1, ch["origin"][0], ch["origin"][1]))
                     if not c.isspace():
                         count += 1
                         if len(sample) < 4000:
                             sample.append(c)
     if unknown:
         _name_extension_signs(page, flags, chars, unknown)
+    if brackets:
+        _seat_extension_brackets(page, flags, chars, brackets)
+    if tall:
+        # the Founder faces of Chinese journals (NEU-BZ) report a box 2.4 times their size: the numerator 1 of the
+        # exponent 1/2+α in buct-16450, (3), reached under its bar. A script in such a face gets a box of its
+        # type size on its baseline; the letters of the line keep theirs, which the lines are cut by
+        sizes = sorted(round(c[5], 1) for c in chars if c[0].strip())
+        line_size = max(set(sizes), key=sizes.count) if sizes else 0.0
+        for k in tall:
+            c, x0, _y0, x1, _y1, size, font, base = chars[k][:8]
+            if size <= 0.8 * line_size:
+                chars[k] = (c, x0, base - 0.8 * size, x1, base + 0.2 * size, size, font, base)
     return chars, rotated, fontflags, sample, count, turned
+
+
+def _seat_extension_brackets(page, flags, chars, brackets):
+    """Give the glyphs of the TeX extension font the box of their ink.
+
+    Where the PDF gives a large bracket its Unicode value, its size is not known from its code, and the box
+    PyMuPDF reports is that of a letter on the line of its origin: the parentheses of L(w_Aj, w_Ej) in
+    cje-2026.04.04.001, (1), stood over what they enclose and were read as a line of their own. The heights
+    of the fixed encoding are those of cmex, and the pieces of a bracket of txex are shorter: the right
+    bracket of the same formula reached 10 pt below its ink and took the exponent 1/2 beside it. The page
+    is read once more with the boxes of the glyph outlines."""
+    fitz = has_module("fitz")
+    accurate = getattr(fitz, "TEXT_ACCURATE_BBOXES", None)
+    if not accurate:
+        return
+    try:
+        raw = page.get_text("rawdict", flags=flags | accurate)
+    except Exception:
+        return
+    boxes = {}
+    for block in raw.get("blocks", ()):
+        if block.get("type") != 0:
+            continue
+        for line in block.get("lines", ()):
+            for span in line.get("spans", ()):
+                if is_extension_font(span.get("font", "")):
+                    for ch in span.get("chars", ()):
+                        boxes[(round(ch["origin"][0], 1), round(ch["origin"][1], 1))] = ch["bbox"]
+    for k, ox, oy in brackets:
+        box = boxes.get((round(ox, 1), round(oy, 1)))
+        if box is None:
+            continue
+        c, x0, y0, x1, y1, size, font, base = chars[k][:8]
+        ink = len(chars[k]) > 8 and chars[k][8]
+        top, bottom = float(box[1]), float(box[3])
+        if bottom <= top:
+            continue        # a glyph without ink, such as a space
+        if bottom - top >= 1.1 * size:
+            chars[k] = (c, x0, top, x1, bottom, size, font, (top + bottom) / 2.0 + 0.25 * size, True)
+        elif ink:
+            chars[k] = (c, x0, top, x1, bottom, size, font, base, True)     # a piece of a bracket
 
 
 def _name_extension_signs(page, flags, chars, unknown):
