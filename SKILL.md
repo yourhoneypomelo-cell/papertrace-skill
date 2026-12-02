@@ -195,8 +195,8 @@ lower-case letters. `plain` holds the characters as the file stores them, withou
 | `status: partial` | Contract fields still empty, or some pages unread | Do the lines under `NEXT`; keep the limits in your answer |
 | `QUESTIONS in task.md: N` | task.md asks N questions; each is printed with what it names | Fill `/app/work/answers.json`, then the `set` line under `NEXT` |
 | `NEEDS YOU (N): ...` | Contract fields the parser cannot know | Fill each with `set` |
-| `status: failed` | Nothing of the PDF could be read; the reason stands in the next line | Do the lines under `NEXT`. `pt.py finalize` passes with the status failed: that is the honest result. Each question of task.md is already answered "cannot be determined" with the reason. Fill nothing from memory |
-| `status: failed` with `encrypted` | The PDF needs a password, and none that opens it stands in task.md, in case.json or in a text file of the case folder | Only if the task gives a password in another way: `pt.py run --password VALUE`. Otherwise `pt.py finalize` |
+| `status: failed` | Nothing of the PDF could be read; the reason stands in the next line | `run` has finalized the result already (`FINAL OK`, status failed): that is the honest result. Each question of task.md is answered "cannot be determined" with the reason. Fill nothing from memory; go to step 4 |
+| `status: failed` with `encrypted` | The PDF needs a password, and none that opens it stands in task.md, in case.json or in a text file of the case folder | Only if the task gives a password in another way: `pt.py run --password VALUE`, then `pt.py finalize`. Otherwise nothing: the result is final |
 | `the PDF is encrypted; it opened with the password that FILE states` | A note in the case folder gave the password | Nothing |
 | `no PDF was found` | The case names no readable PDF | `ls -R /input`, then `pt.py run --pdf PATH` |
 | `OCR N pages` | Pages had no usable text layer and were read by OCR | Treat the words under `quality.ocr.lowest` as uncertain and say so |

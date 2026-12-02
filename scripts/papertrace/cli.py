@@ -517,6 +517,12 @@ def cmd_run(args):
     if sheet:
         for line in tasksheet.sheet_lines(sheet, budget=tasksheet.SHEET_BUDGET):
             print(line)
+    if primary["status"] == "failed":
+        # nothing of the PDF could be read, and failed with its reason is the result (D32): it is finalized here,
+        # so that a model that stops after the report still leaves a final result (gpt-6-luna stopped after three
+        # requests in the case of an encrypted PDF without its password)
+        print("finalize, done by run because nothing of the PDF could be read:")
+        cmd_finalize(args)
     for line in _next_lines(res, whole_task, sheet, sheet_file, primary, case_info, pdfs, work):
         print(line)
     return 0 if primary["status"] != "failed" else 3
@@ -581,9 +587,9 @@ def _next_lines(res, whole_task, sheet, sheet_file, doc=None, case_info=None, pd
         else:
             lines.append(" 1. Read the line `reason:` at the top. Only if the case means another file: "
                          "`%s run --pdf PATH`." % pt)
-        lines.append(" 2. Otherwise: %s finalize" % pt)
-        lines.append("    It passes with the status failed: that is the honest result. Fill no field from memory or "
-                     "from the labels of case.json.")
+        lines.append(" 2. Otherwise nothing: run has finalized the result above (FINAL OK, status failed), the honest "
+                     "result. After `run --password` or `run --pdf`, run `%s finalize` again. Fill no field from "
+                     "memory or from the labels of case.json." % pt)
         lines.append(" 3. Answer in a few lines: the status failed, the reason, and what a person has to supply.")
         return lines
     lines = ["NEXT, in this order (the commands are complete: copy them):"]

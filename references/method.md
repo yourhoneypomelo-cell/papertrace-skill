@@ -160,6 +160,9 @@ characters or more, or a line that opens with 式中 or 其中) and a formula se
 numbered at the margin, or without a Chinese character) are never one block. An equation number printed
 after a stray copy of itself ("1(1)") is read as that number.
 
+Institutions set on one line with numbers ("（1. 青岛科技大学化工学院，青岛 266042； 2. 北京化工大学化学工程学院，北京
+100029）") are split at the numbers, and each name gets the institution of its raised number.
+
 Between the title and the abstract, Chinese names set with full-width commas and no blank ("宁文婧，陈黎，
 陶文铨") are a row of names. A block in the type of the text that goes on directly after "图2" or "表3" with
 a Chinese character or a bracket ("图2中精馏区域 ...", "图7（a）可知") is a sentence that names the figure,

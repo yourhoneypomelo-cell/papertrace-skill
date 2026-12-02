@@ -454,6 +454,16 @@ def look_up(doc, question):
         lines.append("authors of the paper = %s%s | cited as \"authors\"" % (
             ", ".join(meta["authors"]["names"][:20]), " | blocks %s" % ", ".join(blocks[:6]) if blocks else ""))
         ids.append("authors")
+        # the institution of each name, so that a question about 单位 or affiliation is answered from the sheet
+        details = [d for d in meta["authors"].get("details") or () if d.get("affiliations")]
+        if details:
+            lines.append("affiliation of each author = %s" % " | ".join(
+                "%s: %s" % (d["name"], "; ".join(d["affiliations"])) for d in details[:12]))
+        aff = [a["evidence"]["block_id"] for a in meta.get("affiliations") or ()
+               if isinstance(a.get("evidence"), dict) and a["evidence"].get("block_id")]
+        if aff and re.search(r"单位|机构|院校|学院|affiliat|institut", low):
+            lines.append("the affiliations stand in block %s; cite it" % ", ".join(dict.fromkeys(aff)))
+            ids.extend(dict.fromkeys(aff))
     named = bool(lines)
     about_file = bool(_ABOUT_FILE.search(question))
     if about_file:

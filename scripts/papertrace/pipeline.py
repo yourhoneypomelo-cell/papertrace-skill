@@ -1414,10 +1414,27 @@ def _assemble(doc, data, pages, page_info, blocks, all_tables, all_figures, furn
             entry["emails"].extend(e for e in found if e not in entry["emails"])
         last_cell = cell
     # who belongs where: the address in the same cell of an author grid, or the institution that carries the
-    # same raised mark as the name, or the only institution there is
+    # same raised mark as the name, or the only institution there is.
+    # A Chinese journal sets its institutions on one line, numbered: "（1. 青岛科技大学化工学院，青岛 266042； 2. 北京
+    # 化工大学化学工程学院，北京 100029）" (buct-16470); the raised number of a name says which one is its own
+    split = []
+    for a in meta["affiliations"]:
+        parts = [p.strip() for p in re.split(r"[\uff1b;]", (a.get("text") or "").strip().strip("\uff08\uff09()")) if p.strip()]
+        numbered = [re.match(r"^(\d{1,2})\s*[.\uff0e\u3001]\s*(\S.*)$", p) for p in parts]
+        if len(parts) >= 2 and all(numbered):
+            for m in numbered:
+                b = dict(a)
+                b["text"], b["mark"] = m.group(2).strip(), m.group(1)
+                split.append(b)
+        else:
+            split.append(a)
+    meta["affiliations"] = split
     places = [a for a in meta["affiliations"] if a["text"]]
     by_mark = {}
     for a in places:
+        if a.get("mark"):
+            by_mark.setdefault(a["mark"], a)
+            continue
         lead = re.match(r"^(?:\^\{([^}]{1,3})\}|([%s]|\d{1,2}(?=\s*[A-Z\u4e00-\u9fff])))\s*" % re.escape(classify._MARK_SIGNS),
                         a["text"])
         if lead:
