@@ -743,6 +743,8 @@ def merge_equation_parts(blocks, P):
             # an equation number stands at the right edge of the column, however short the formula is
             if (eq_prev and _number_only(b)) or (eq_b and _number_only(prev)):
                 close_x = True
+            if eq_prev and _number_only(b) and classify.beside_number(prev, b):
+                near = True
             if near and close_x and ((eq_prev and (eq_b or _equation_fragment(b, S) or _number_only(b)
                                                    or _formula_only(b)))
                                      or (eq_b and (_equation_fragment(prev, S) or _number_only(prev)

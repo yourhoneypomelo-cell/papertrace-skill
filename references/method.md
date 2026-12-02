@@ -158,7 +158,18 @@ A Chinese page keeps every line on one grid and sets no white around a displayed
 last line of a sentence can be as indented as the formula under it. A line of Chinese prose (six Chinese
 characters or more, or a line that opens with 式中 or 其中) and a formula set on a line of its own (indented,
 numbered at the margin, or without a Chinese character) are never one block. An equation number printed
-after a stray copy of itself ("1(1)") is read as that number.
+after a stray copy of itself ("1(1)") is read as that number. Chinese journals also print the number in
+other ways, and each is read as the number of its formula:
+
+| How the number or the formula is printed | How it is read |
+| --- | --- |
+| Against the end of the formula in one word, in full-width brackets ("i ∈ C（1）") | The number of the formula; two such lines in one block are two formulas. "g(2)" in brackets of the keyboard stays a function |
+| Close after a formula as wide as the column, in full-width brackets | The number: the full-width bracket carries its own blank half |
+| Beside a formula made taller by an integral or a fraction, on a lower baseline | Joined to the formula whose height it shares |
+| Under a row of tall brackets that has a line of its own ("{ }", "[ ( )2 ]") | The row is part of the formula, not of the sentence over it |
+| A numbered formula in small type at the foot of a column, under the bar of a fraction | An equation, not a footnote |
+| A short line of text after the numbered line ("从而") | The start of the next paragraph |
+| A line that opens with 式中 or 其中, however many signs it holds ("式中，0 ≤ α ≤ 1/2 ，L1 > 0") | Prose that names the symbols, never a row of the formula |
 
 Institutions set on one line with numbers ("（1. 青岛科技大学化工学院，青岛 266042； 2. 北京化工大学化学工程学院，北京
 100029）") are split at the numbers, and each name gets the institution of its raised number.
@@ -198,6 +209,8 @@ around a fraction or a radicand, the brace that closes the cases of a definition
 | The pieces of a tall bracket, stacked over each other | One bracket as tall as the stack, also where MathType or Founder repeat the middle piece far over itself |
 | Signs of the Symbol font that Word and MathType store in the private-use area, U+F020 to U+F0FE ("\uf03d" for "=", "\uf0e5" for the sum) | Read by their code in the Symbol font, only where the face is Symbol; Wingdings and other faces keep their codes |
 | Control characters that a face without a map gives for its glyphs (an embedded GBK face of a figure) | The sign U+FFFD, counted by the note `unmapped_glyphs`; a TeX face keeps its codes |
+| Latin letters of a face that gives three tenths or more of its glyphs on the page as control characters | The sign U+FFFD as well: they are guesses, not text. A face with a stray control character keeps its letters |
+| Codes of the private planes (U+F0000 and up), the glyph numbers of a face (a logo on page 1) | The sign U+FFFD |
 | The Founder math face FZS_Extra_MPS, whose bracket and brace pieces have no Unicode value and come out as the Latin letters with the same codes ("é" for the top of a left bracket) | Read by their code in the Symbol font, then stacked as above |
 | A ligature that the PDF maps to two letters, reported as one letter with the whole width and one with none | Kept in order: "first", not "fri st" |
 | An underscore drawn as a short rule on the baseline, because the font has none: "conv3", a rule, "1" | The character `_` at the place of the rule: `conv3_1`, `very_deep` in an address. An underline lies under its letters, a fraction bar and a minus sign above the baseline; they are left alone |
@@ -226,7 +239,9 @@ several rows. The tied lines become one line, written from left to right.
 
 A rule is a fraction bar only when something stands directly over it and directly under it,
 nothing of that runs past its ends, and both parts are mathematics or the rule lies on the axis
-of a formula. An underlined word and the rule over a footnote are therefore not bars. A line of
+of a formula. An underlined word and the rule over a footnote are therefore not bars. What stands
+beyond the end of a bar is no script of its numerator or denominator: in exp(−9/2 ∑_{j=1}^{m} ...)
+the limit j=1, low and small just after the 2, stays with the sum. A line of
 running text that holds a small fraction, a root or an operator with limits is written in the
 same way (`formulas_in_text`), so the sentence is not torn apart. The rows as printed are kept in
 `blocks[].lines[].rows`, and `rebuilt` on that line says what was written on one line.

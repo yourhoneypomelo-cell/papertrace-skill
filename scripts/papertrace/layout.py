@@ -788,9 +788,21 @@ def tail_number(line):
         return list(line.segs[-1])
     last = max(line.words, key=lambda w: w.x1)
     if len(line.words) >= 3 and EQNUM_RE.match(last.text) and last.x1 >= line.col_x1 - 2.0:
-        if last.x0 - max(w.x1 for w in line.words if w is not last) >= 0.4 * last.size:
+        # a full-width bracket carries its own blank half, so "（13）" set close after a formula as wide
+        # as the column still stands apart (buct-16450)
+        need = 0.0 if last.text[:1] == "\uff08" else 0.4 * last.size
+        if last.x0 - max(w.x1 for w in line.words if w is not last) >= need:
             return [last]
+    # the number set against the end of the formula in one word, in full-width brackets: "C（1）", "}（8）"
+    # (北京化工大学学报, buct-16470). Brackets of the keyboard stay: "g(2)" at a line end is a function
+    m = _GLUED_NUMBER.match(last.text)
+    if m and len(line.words) >= 2 and last.x1 >= line.col_x1 - 2.0:
+        x0 = last.x1 - (last.x1 - last.x0) * len(m.group(2)) / float(len(last.text))
+        return [Word(m.group(2), x0, last.y0, last.x1, last.y1, size=last.size, page=last.page, base=last.base)]
     return []
+
+
+_GLUED_NUMBER = re.compile(r"^(.*\S)(\uff08\s*\d{1,3}[a-z]?\s*\uff09)$")
 
 
 def line_like(words, like, P):
@@ -852,6 +864,10 @@ _RELATION = re.compile(r"[=\u2264\u2265\u2248\u2261\u223c\u225c\u2190\u2192\u220
 LINK_WORDS = {"where", "with", "and", "for", "subject", "such", "while", "when", "then", "let", "otherwise", "all"}
 
 
+_BRACKET_ROW = set("{}[]()|\u2016\u27e8\u27e9\u23a1\u23a2\u23a3\u23a4\u23a5\u23a6\u23a7\u23a8\u23a9\u23ab\u23ac\u23ad\u23aa"
+                   "\u239b\u239c\u239d\u239e\u239f\u23a0")
+
+
 def formula_line(line):
     """True for a line that holds a formula and no prose: a formula may be as wide as its column."""
     if line.ref is not None:
@@ -860,6 +876,15 @@ def formula_line(line):
     # sentence, not the label of a formula ("金阴极:" before a reaction is three)
     if sum(cjk_count(w.text) for w in line.words) >= 6:
         return False
+    if line.text.lstrip().startswith(("\u5f0f\u4e2d", "\u5176\u4e2d")):
+        return False                # "式中，0 ≤ α ≤ 1/2 ，L1 > 0" names the symbols: prose (buct-16450, (4))
+    # the row of tall brackets over the terms of a formula, with the exponent of a bracket: "{ }", "[ ( )2 ]",
+    # "{( )}m" (cje-2026.04.04.001). A number in brackets alone, "(1)", is no such row
+    signs = line.text.replace(" ", "")
+    rest = [ch for ch in signs if ch not in _BRACKET_ROW]
+    if signs and (not rest or (len(rest) <= 2 and len(signs) - len(rest) >= 3 and all(ch.isalnum() for ch in rest))) \
+            and not EQNUM_RE.match(signs):
+        return True
     links = 0
     for w in line.words:
         if w.math or w.markup is not None or not PROSE_WORD.match(w.text):
@@ -1127,7 +1152,10 @@ def group_blocks(lines, P):
     # formula of several lines has one number. The lines before a numbered line belong to it
     out = []
     for g in groups:
-        ends = [k for k, l in enumerate(g) if _numbered_display(l)]
+        # a number set against its formula ("C（1）") ends a formula as well as one set apart at the margin
+        ends = [k for k, l in enumerate(g) if _numbered_display(l) or (formula_line(l) and tail_number(l))]
+        if len(ends) == 1 and ends[0] < len(g) - 1 and not any(formula_line(l) for l in g[ends[0] + 1:]):
+            ends.append(len(g) - 1)     # text after the one numbered line, "（23） 从而", is no part of the formula
         if len(ends) < 2:
             out.append(g)
             continue

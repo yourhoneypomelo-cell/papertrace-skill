@@ -76,6 +76,16 @@ def chars_to_words(chars, page, bars=None, notes=None):
     founder = {}
     pieces = {}
     founder_signs = [0]
+    chars = list(chars)
+    # a face that gives most of its glyphs on this page as control characters has no map: the Latin letters
+    # it gives as well are guesses ("MO" among the panel labels of buct-16450, page 5), not its text
+    controls, totals = {}, {}
+    for rec in chars:
+        f = rec[6] or ""
+        totals[f] = totals.get(f, 0) + 1
+        if len(rec[0]) == 1 and ord(rec[0]) < 32 and rec[0] not in "\t\n\r":
+            controls[f] = controls.get(f, 0) + 1
+    mapless = {f for f, n in controls.items() if n >= 3 and n >= 0.3 * totals[f] and not is_tex_font(f)}
     for rec in chars:
         c, x0, y0, x1, y1, size, font, base = rec[:8]
         font = font or ""
@@ -83,11 +93,15 @@ def chars_to_words(chars, page, bars=None, notes=None):
             tex[font] = is_tex_font(font)
             founder[font] = is_founder_font(font)
             pieces[font] = is_piece_font(font)
+        if font in mapless and len(c) == 1 and c.isascii() and c.isalnum():
+            c = "\x00"
         if len(c) == 1 and ord(c) < 32 and c not in "\t\n\r" and not tex[font]:
             # a face without a map gives its glyphs as control characters (the panel labels of buct-16450,
             # page 5, in an embedded GBK face): the sign of an unreadable glyph, counted and reported, where
             # dropping it made "MO B" pass for text. The TeX faces keep ligatures at these codes
             c = "\ufffd"
+        elif len(c) == 1 and ord(c) >= 0xF0000:
+            c = "\ufffd"    # a code of the private planes is the number of a glyph in its face (hgxb-44591, page 1)
         t = clean_char(c)
         if t == "":
             continue
@@ -760,6 +774,9 @@ def _attach_scripts(words, row_of, row_ry, row_size, parts=None, closed=None, ba
                 continue
             if i in parts and parts.get(j) != parts[i] and not _same_side(m, parts[i], bars):
                 continue        # a numerator or denominator is no script of the word beside the fraction
+            if j in parts and i not in parts and not _same_side(w, parts[j], bars):
+                continue        # nor has it a script beyond the end of its bar: the limit j=1 of the sum after
+                #               9/2 (cje-2026.04.04.001, (12)) is no subscript of the 2
             dy = w.base - m.base
             high = 0.75 * big
             if m.ink:

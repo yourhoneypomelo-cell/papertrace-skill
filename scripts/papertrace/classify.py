@@ -267,6 +267,12 @@ _FUNCTIONS = FUNCTION_NAMES
 _LINKS = LINK_WORDS
 
 
+def beside_number(block, num):
+    """The equation number num stands at the right of block and within its height: a formula with an integral
+    or a fraction is taller than its number, which was read as a line of its own (buct-16450)."""
+    return num.x1 > block.x1 and num.x0 > 0.5 * (block.x0 + block.x1) and num.y0 < block.y1 and num.y1 > block.y0
+
+
 def equation_info(block, P, numbered_below=False):
     """(number or None, text without the number, basis) when the block is a displayed equation.
 
@@ -766,6 +772,8 @@ def classify_blocks(blocks, P, rules_by_page, page_heights):
             rule_above = _short_rule_above(b, rules_by_page.get(b.page, ()), col_width)
             if rule_above and not mark and not _begins_with_a_word(b.markup or text):
                 rule_above = False      # numbers under a short rule: the axis of a plot and its labels
+            if rule_above and not mark and all(formula_line(l) for l in b.lines) and tail_number(b.lines[-1]):
+                rule_above = False      # the short rule is the bar of a fraction over a numbered formula (hgxb-44591)
             follows = prev is not None and prev.role == "footnote" and prev.page == b.page and abs(prev.x0 - b.x0) < 3 * S
             if (mark and small) or rule_above or follows:
                 b.role = "footnote"
@@ -781,7 +789,8 @@ def classify_blocks(blocks, P, rules_by_page, page_heights):
 
         nxt = blocks[i + 1] if i + 1 < len(blocks) else None
         below = (nxt is not None and nxt.ref is None and nxt.page == b.page and len(nxt.lines) == 1
-                 and EQNUM_RE.match(nxt.text.strip()) is not None and -0.5 * S <= nxt.y0 - b.y1 <= 1.5 * S)
+                 and EQNUM_RE.match(nxt.text.strip()) is not None
+                 and (-0.5 * S <= nxt.y0 - b.y1 <= 1.5 * S or beside_number(b, nxt)))
         eq = equation_info(b, P, below)
         if eq and eq[0] is None and prev is not None and prev.page == b.page \
                 and prev.role in ("paragraph", "list_item", "abstract") and not ends_sentence(prev.text) \
