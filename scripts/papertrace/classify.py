@@ -216,6 +216,10 @@ def caption_info(block, S):
     head = text[:m.end()].rstrip()
     punct = head[-1:] in ".:|\u2014\u2013-：、．"
     first_bold = bool(block.lines and block.lines[0].words and block.lines[0].words[0].bold)
+    if m.group(3) and block.size >= 0.97 * S and not first_bold:
+        after = text[m.end(4):m.end(4) + 1]
+        if after and (cjk_count(after) or after in "\uff08("):
+            return None     # "图2中精馏区域 ...", "图7（a）可知": a sentence of the text that names the figure
     if not punct:
         # "Fig. 6 (middle) shows ..." and "Table 2 lists ..." are sentences, not captions:
         # without punctuation after the number, the caption text must start like a title
@@ -416,8 +420,9 @@ def _front_line_kind(text):
     names = sum(1 for t in tokens if NAME_TOKEN.match(t))
     if tokens and cjk_ratio("".join(tokens)) > 0.5:
         # Chinese names are two to four characters, set apart by blanks or commas; a name of two characters
-        # may be set with a blank inside it. A date of receipt or a note in a sentence is no row of names
-        plain = [t.strip("\uff0c\u3001,;\uff1b\u00b7()\uff08\uff09") for t in tokens]
+        # may be set with a blank inside it. A date of receipt or a note in a sentence is no row of names.
+        # 化工学报 sets the names with full-width commas and no blank: "宁文婧，陈黎，陶文铨"
+        plain = [t.strip("\u00b7()\uff08\uff09") for t in re.split(r"[\s\uff0c\u3001,;\uff1b]+", " ".join(tokens))]
         plain = [t for t in plain if t]
         if plain and len(plain) <= 30 and all(len(t) <= 4 and cjk_count(t) == len(t) for t in plain if cjk_count(t)):
             return "authors"

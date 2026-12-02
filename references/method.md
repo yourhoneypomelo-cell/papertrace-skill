@@ -154,6 +154,11 @@ the bullet of a list. Founder also sets a thin space after the point of a sectio
 which the file stores: the number is read as 1.2 and the text keeps the space as printed. Its Western
 faces named NEU-HZ are bold and NEU-BX or NEU-BZ-Italic italic, as the older names E-HZ and E-BX are.
 
+Between the title and the abstract, Chinese names set with full-width commas and no blank ("宁文婧，陈黎，
+陶文铨") are a row of names. A block in the type of the text that goes on directly after "图2" or "表3" with
+a Chinese character or a bracket ("图2中精馏区域 ...", "图7（a）可知") is a sentence that names the figure,
+not its caption: a caption sets a blank after the number.
+
 In a reference list a number in full-width brackets ("［1］", the form of Chinese journals) marks an
 entry as "[1]" does. A short block without such a number that stands directly under a figure or a caption
 in a column beside the list ("(a) α=1/3") is no entry.
