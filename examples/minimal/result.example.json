@@ -280,8 +280,6 @@
     }
    ],
    "merged_cells": 0,
-   "markdown": "| Method | Precision | Recall |\n| --- | --- | --- |\n| Alpha | 0.91 | 0.88 |\n| Beta | 0.87 | 0.93 |\n| Gamma | 0.79 | 0.81 |",
-   "html": "<table>\n  <tr>\n    <th>Method</th>\n    <th>Precision</th>\n    <th>Recall</th>\n  </tr>\n  <tr>\n    <td>Alpha</td>\n    <td>0.91</td>\n    <td>0.88</td>\n  </tr>\n  <tr>\n    <td>Beta</td>\n    <td>0.87</td>\n    <td>0.93</td>\n  </tr>\n  <tr>\n    <td>Gamma</td>\n    <td>0.79</td>\n    <td>0.81</td>\n  </tr>\n</table>",
    "confidence": "medium",
    "issues": [],
    "source": "rules",
@@ -308,6 +306,11 @@
     ],
     "block_id": "p1-b12",
     "method": "text-layer:pymupdf"
+   },
+   "files": {
+    "markdown": "tables/t1.md",
+    "html": "tables/t1.html",
+    "csv": "tables/t1.csv"
    }
   }
  ],
@@ -754,7 +757,6 @@
    "message": "the checks of this run flagged nothing: all 2 pages have a text layer, all 665 extracted words are placed, and the numbers of sections, equations, figures, tables and references have no gaps. Not checked by the program: the wording of each block against the page by eye, and the meaning of formulas and figures"
   }
  ],
- "full_text": "A Two Column Sample for Reading Order Checks\n\nAda Lovelace, Alan Turing and Grace Hopper\n\nDepartment of Layout Studies, Sample University\n\nAbstract\n\nThis sample has a full-width abstract above two columns, a numbered equation, a ruled table, a footnote and running heads. A correct parse reads the left column to its end before the right column and keeps the running heads out of the text.\n\n1 Introduction\n\nLEFT-ONE opens the column with information of the sample, and ends at the gutter.\n\nThe layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote.\n\na = b + c (1)\n\nLEFT-TWO follows the equation and closes the first column of the first page. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote.\n\nRIGHT-ONE starts the second column; it must be read after the whole first column. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote.\n\nTable 1. Scores of three sample methods.\n\nMethod\tPrecision\tRecall\nAlpha\t0.91\t0.88\nBeta\t0.87\t0.93\nGamma\t0.79\t0.81\n\nRIGHT-TWO comes after the table and ends the first page. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote.\n\n^{1} A footnote that belongs to the first column.\n\n2 Methods\n\nLEFT-THREE begins the second page in the first column. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote.\n\nLEFT-FOUR is the last paragraph of the first column. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote.\n\nRIGHT-THREE is the last body paragraph of the sample. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote.\n\nReferences\n\n[1] A. Author and B. Writer. A first work on page layout. Journal of Samples, 12:1-9, 2020.\n\n[2] C. Reader. Columns and the order of reading. In Proceedings of the Sample Conference, 2021.\n\n[3] D. Parser. Tables with rules and without. Sample Press, 2022.",
  "status_reason": "all 2 pages were read (2 from the text layer, 0 by OCR) and every extracted word is placed",
  "summary": {
   "file": "sample-two-column.pdf",
@@ -797,42 +799,29 @@
   "word_coverage": 1.0,
   "pages_read_by_ocr": 0
  },
- "sources": [
-  {
-   "id": "src-1",
-   "kind": "input document",
-   "file": "sample-two-column.pdf",
-   "path": "/tmp/pt-example/input/sample-two-column.pdf",
-   "sha256": "323bbe738d02efb4caa42a9e9abea1c1c5aae0d4b638a497e59a642675c2ca40",
-   "bytes": 9201,
-   "pages": 2,
-   "read_by": "pymupdf 1.27.2.3",
-   "locator": "page numbers are 1-based PDF pages; boxes are x0,y0,x1,y1 in PDF points, origin top left"
-  }
- ],
  "change_log": [
   {
    "step": "extract",
-   "by": "PaperTrace 1.0.0",
-   "at": "2026-12-01T16:34:38+0800",
+   "by": "PaperTrace 1.1.0",
+   "at": "2026-12-02T23:01:28+0800",
    "change": "words read with pymupdf; ligatures expanded, soft hyphens and zero-width characters removed"
   },
   {
    "step": "page furniture",
    "by": "PaperTrace",
-   "at": "2026-12-01T16:34:38+0800",
+   "at": "2026-12-02T23:01:28+0800",
    "change": "4 header, footer and page-number rows kept out of the body text and listed separately"
   },
   {
    "step": "line joining",
    "by": "PaperTrace",
-   "at": "2026-12-01T16:34:38+0800",
+   "at": "2026-12-02T23:01:28+0800",
    "change": "1 words broken by a hyphen at a line end were joined; the original lines stay in document.json under blocks[].lines"
   },
   {
    "step": "set",
    "by": "agent",
-   "at": "2026-12-01T16:34:39+0800",
+   "at": "2026-12-02T23:01:29+0800",
    "field": "answers",
    "change": "value written from the parsed document following task.md",
    "evidence": [
@@ -844,6 +833,20 @@
     "t1 r3 c1",
     "t1 r3 c3"
    ]
+  }
+ ],
+ "full_text": "A Two Column Sample for Reading Order Checks\n\nAda Lovelace, Alan Turing and Grace Hopper\n\nDepartment of Layout Studies, Sample University\n\nAbstract\n\nThis sample has a full-width abstract above two columns, a numbered equation, a ruled table, a footnote and running heads. A correct parse reads the left column to its end before the right column and keeps the running heads out of the text.\n\n1 Introduction\n\nLEFT-ONE opens the column with information of the sample, and ends at the gutter.\n\nThe layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote.\n\na = b + c (1)\n\nLEFT-TWO follows the equation and closes the first column of the first page. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote.\n\nRIGHT-ONE starts the second column; it must be read after the whole first column. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote.\n\nTable 1. Scores of three sample methods.\n\nMethod\tPrecision\tRecall\nAlpha\t0.91\t0.88\nBeta\t0.87\t0.93\nGamma\t0.79\t0.81\n\nRIGHT-TWO comes after the table and ends the first page. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote.\n\n^{1} A footnote that belongs to the first column.\n\n2 Methods\n\nLEFT-THREE begins the second page in the first column. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote.\n\nLEFT-FOUR is the last paragraph of the first column. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote.\n\nRIGHT-THREE is the last body paragraph of the sample. The layout of a page decides the order in which its lines must be read, and a parser that sorts lines only by their position joins words of neighbouring columns into sentences that nobody wrote.\n\nReferences\n\n[1] A. Author and B. Writer. A first work on page layout. Journal of Samples, 12:1-9, 2020.\n\n[2] C. Reader. Columns and the order of reading. In Proceedings of the Sample Conference, 2021.\n\n[3] D. Parser. Tables with rules and without. Sample Press, 2022.",
+ "sources": [
+  {
+   "id": "src-1",
+   "kind": "input document",
+   "file": "sample-two-column.pdf",
+   "path": "/tmp/pt-example/input/sample-two-column.pdf",
+   "sha256": "323bbe738d02efb4caa42a9e9abea1c1c5aae0d4b638a497e59a642675c2ca40",
+   "bytes": 9201,
+   "pages": 2,
+   "read_by": "pymupdf 1.27.2.3",
+   "locator": "page numbers are 1-based PDF pages; boxes are x0,y0,x1,y1 in PDF points, origin top left"
   }
  ],
  "quality": {
@@ -932,11 +935,11 @@
    }
   ],
   "timing": {
-   "extract": 0.89,
+   "extract": 0.25,
    "ocr": 0.0,
-   "layout": 0.1,
-   "roles": 0.01,
-   "total_seconds": 1.05
+   "layout": 0.06,
+   "roles": 0.0,
+   "total_seconds": 0.33
   }
  },
  "handover": [
@@ -961,7 +964,7 @@
  },
  "tool": {
   "name": "PaperTrace",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "backend": "pymupdf",
   "backend_version": "1.27.2.3",
   "environment": {
@@ -1038,8 +1041,8 @@
   }
  },
  "finalized": {
-  "at": "2026-12-01T16:34:40+0800",
-  "by": "PaperTrace 1.0.0",
+  "at": "2026-12-02T23:01:30+0800",
+  "by": "PaperTrace 1.1.0",
   "complete": true,
   "open_errors": [],
   "warnings": []

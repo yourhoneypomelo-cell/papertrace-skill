@@ -17,6 +17,9 @@ SKIP_IN_FLOW = ("footnote", "table_note")
 
 
 def write_json(path, obj):
+    if os.path.basename(path) == "result.json":
+        from .result import for_reading
+        obj = for_reading(obj)
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(obj, fh, ensure_ascii=False, indent=1)

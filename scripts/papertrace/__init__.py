@@ -5,4 +5,4 @@ them into blocks in reading order, and every block, table, equation and referenc
 the page and box it came from.
 """
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"

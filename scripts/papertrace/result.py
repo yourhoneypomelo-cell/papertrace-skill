@@ -220,6 +220,44 @@ def is_empty(value):
     return isinstance(value, dict) and all(is_empty(v) for v in value.values())
 
 
+_FIRST = {"status": 1, "status_reason": 2, "summary": 3}
+_LAST = {"evidence", "uncertainty", "change_log"}
+
+
+def for_reading(result):
+    """result.json in the order its reader needs it, every key kept: the fields of the contract first, in the
+    contract's order; then the status reason and the summary the program adds; then the evidence, uncertainty
+    and change records it adds; then the bulk it adds (the whole text, sources, quality); the report on the
+    contract last.
+
+    The status reason and the summary stood after the whole text of the paper, where a reader that stops early
+    (a model that grades the case) never met them."""
+    if not isinstance(result, dict):
+        return result
+    rep = result.get("contract_report") if isinstance(result.get("contract_report"), dict) else {}
+    named = []
+    for f in rep.get("fields", []):
+        top = str(f.get("field", "")).split(".")[0] if isinstance(f, dict) else ""
+        if top and top not in named:
+            named.append(top)
+    keys = list(result)
+
+    def rank(k):
+        if k == "case_id":
+            return (0, 0)
+        if k in named:
+            return (1, named.index(k))
+        canon = meaning(k)[0]
+        if canon in _FIRST:
+            return (2, _FIRST[canon])
+        if canon in _LAST:
+            return (3, 0)
+        if k in ("contract_report", "finalized"):
+            return (5, 0)
+        return (4, 0)
+    return {k: result[k] for k in sorted(keys, key=lambda k: (rank(k), keys.index(k)))}
+
+
 def build_result(case_info, doc, artifacts, environment, other_docs=None):
     """result dict for one case. doc is the document model of the primary PDF (or a failure stub)."""
     case = case_info.get("case") or {}

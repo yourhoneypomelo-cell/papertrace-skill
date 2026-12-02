@@ -568,10 +568,20 @@ def _blocks(doc, lines=False):
 
 
 def _tables(doc):
+    """The tables of result.json: rows and cells with their boxes. The same table as Markdown and HTML stands
+    in tables/ beside the result and is named by path: written into result.json too, each table stood there
+    four times, and the tables of one paper took 126 KB of a result of 240 KB (zh-buct)."""
     keep = ("id", "label", "caption", "page", "bbox", "n_rows", "n_cols", "header_rows", "rows", "cells",
-            "merged_cells", "markdown", "html", "confidence", "issues", "source", "column_method", "row_method",
+            "merged_cells", "confidence", "issues", "source", "column_method", "row_method",
             "continues", "continued_in", "merged_rows", "notes", "evidence", "caption_evidence")
-    return [{k: t[k] for k in keep if k in t} for t in doc["tables"]]
+    out = []
+    for t in doc["tables"]:
+        item = {k: t[k] for k in keep if k in t}
+        if t.get("rows"):
+            item["files"] = {"markdown": "tables/%s.md" % t["id"], "html": "tables/%s.html" % t["id"],
+                             "csv": "tables/%s.csv" % t["id"]}
+        out.append(item)
+    return out
 
 
 def _furniture(doc, kinds):

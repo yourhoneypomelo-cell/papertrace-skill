@@ -59,16 +59,16 @@ The keys come in this order.
 | Key | Content |
 | --- | --- |
 | `case_id` | The id from `case.json` (`case_id`, `caseId`, `id`, ...). `null` when the case has none; `finalize` then asks for it |
-| Contract fields | Every field of the case's output contract, in the contract's order. See "Contract fields" below |
-| `document` | The whole parsed document as one object. Written when the contract names no structural field, or when there is no contract |
-| `full_text` | Written when the contract names structural fields (sections, tables, equations, ...) and none that holds the text (`text`, `body`, `markdown`, `blocks`, `reading_order`, `document`): every word in reading order as one text, without page furniture, as under "Whole text" below. `contract_report.added` says why it is there. It is no field of the contract |
+| Contract fields | Every field of the case's output contract, in the contract's order. See "Contract fields" below. A table there holds `rows` and `cells` with their boxes; its Markdown, HTML and CSV are the files named under `files` (`tables/t1.md`, ...) |
 | `status` | `success`, `partial` or `failed`, or the word the contract lists for it, as the contract writes it: `completed`, `partially_completed`, `部分完成` |
 | `status_reason` | Why: pages read, pages unread, contract fields still empty |
 | `summary` | `file`, `pages`, `read_by`, `title`, `authors`, `language`, `columns_by_page`, `counts`, `blocks_by_role`, `word_coverage`, `pages_read_by_ocr` |
-| `sources` | The input file: `id`, `kind`, `file`, `path`, `sha256`, `bytes`, `pages`, `read_by`, `locator`; `encrypted` and `unlocked_with` when it was encrypted |
 | `evidence` | Locators for title, authors, abstract, every section, table, figure, equation, footnote and reference, each with `supports`; locators added by `set` come last, and `supports` then names the field or the place inside it, such as `answers[2]` |
 | `uncertainty` | What a reader must not take for granted: `{code, severity, message}` with `page`, `pages`, `id`, `ids` (every item the note concerns) or `handover` where they apply. Severity is `blocker`, `warning` or `info`. The codes are listed in `troubleshooting.md`; `pt.py show notes` prints them in full |
 | `change_log` | What was changed between the bytes of the PDF and the text of the result: `{step, by, at, change}`; an entry written by `set` also has `field`, `evidence` (the ids it rests on) `quoted` (the ids whose text was put into the value with `[[ID]]`) and `cited` (paragraphs named in parentheses, whose id stands in the value) |
+| `document` | The whole parsed document as one object. Written when the contract names no structural field, or when there is no contract |
+| `full_text` | Written when the contract names structural fields (sections, tables, equations, ...) and none that holds the text (`text`, `body`, `markdown`, `blocks`, `reading_order`, `document`): every word in reading order as one text, without page furniture, as under "Whole text" below. `contract_report.added` says why it is there. It is no field of the contract |
+| `sources` | The input file: `id`, `kind`, `file`, `path`, `sha256`, `bytes`, `pages`, `read_by`, `locator`; `encrypted` and `unlocked_with` when it was encrypted |
 | `quality` | Counted facts about the parse, see below |
 | `handover` | Where a person should look first, most serious first: `{severity, check}` with page or id |
 | `artifacts` | Paths of the other files that were written |
