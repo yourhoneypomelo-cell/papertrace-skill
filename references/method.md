@@ -194,6 +194,7 @@ around a fraction or a radicand, the brace that closes the cases of a definition
 | A root sign with its origin at its top (TeX symbol fonts) | Seated on the baseline of what stands under the bar over the radicand; the radicand ends where that bar ends |
 | The pieces of a tall bracket, stacked over each other | One bracket as tall as the stack, also where MathType or Founder repeat the middle piece far over itself |
 | Signs of the Symbol font that Word and MathType store in the private-use area, U+F020 to U+F0FE ("\uf03d" for "=", "\uf0e5" for the sum) | Read by their code in the Symbol font, only where the face is Symbol; Wingdings and other faces keep their codes |
+| Control characters that a face without a map gives for its glyphs (an embedded GBK face of a figure) | The sign U+FFFD, counted by the note `unmapped_glyphs`; a TeX face keeps its codes |
 | The Founder math face FZS_Extra_MPS, whose bracket and brace pieces have no Unicode value and come out as the Latin letters with the same codes ("é" for the top of a left bracket) | Read by their code in the Symbol font, then stacked as above |
 | A ligature that the PDF maps to two letters, reported as one letter with the whole width and one with none | Kept in order: "first", not "fri st" |
 | An underscore drawn as a short rule on the baseline, because the font has none: "conv3", a rule, "1" | The character `_` at the place of the rule: `conv3_1`, `very_deep` in an address. An underline lies under its letters, a fraction bar and a minus sign above the baseline; they are left alone |

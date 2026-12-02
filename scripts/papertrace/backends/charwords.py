@@ -78,14 +78,19 @@ def chars_to_words(chars, page, bars=None, notes=None):
     founder_signs = [0]
     for rec in chars:
         c, x0, y0, x1, y1, size, font, base = rec[:8]
-        t = clean_char(c)
-        if t == "":
-            continue
         font = font or ""
         if font not in tex:
             tex[font] = is_tex_font(font)
             founder[font] = is_founder_font(font)
             pieces[font] = is_piece_font(font)
+        if len(c) == 1 and ord(c) < 32 and c not in "\t\n\r" and not tex[font]:
+            # a face without a map gives its glyphs as control characters (the panel labels of buct-16450,
+            # page 5, in an embedded GBK face): the sign of an unreadable glyph, counted and reported, where
+            # dropping it made "MO B" pass for text. The TeX faces keep ligatures at these codes
+            c = "\ufffd"
+        t = clean_char(c)
+        if t == "":
+            continue
         if tex[font] and t != " ":
             t = "".join(math_char(ch, font) for ch in t)
         elif founder[font] and t != " ":
